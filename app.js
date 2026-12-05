@@ -5,6 +5,44 @@
 var SEC_ORDER = ['Drug Class', 'Indications', 'Contraindications', 'Dosage & Administration', 'Adverse Effects', 'Warnings & Precautions'];
 var state = { q: '', cat: '' };
 
+/* FIX 1 (SEO audit, Dec 2026): per-slug keyword overrides, kept in sync
+   with tools/generate-static-pages.js SEO_OVERRIDES so the SPA detail
+   view shows the same title, description and H1 as the static page.
+   Prices in the descriptions are copied from data.js, never invented. */
+var SEO_OVERRIDES = {
+  'ferric-carboxymaltose-iron-as-ferric-carboxymaltose': {
+    title: 'Baromalt Price in Pakistan | Pharma Guide',
+    h1: 'Ferric Carboxymaltose Price in Pakistan (iron as ferric carboxymaltose)',
+    desc: 'Baromalt price in Pakistan: Rs 4,585 for the 500mg/10ml injection. Ferric carboxymaltose brands Baromalt, Ferinject and Injecfer, with packs and prices.'
+  },
+  'phloroglucinol-trimethylphloroglucinol': {
+    title: 'Spasrid Price in Pakistan | Pharma Guide',
+    h1: 'Spasrid Price in Pakistan (Phloroglucinol + Trimethylphloroglucinol)',
+    desc: 'Spasrid price in Pakistan: Tab Rs 450, Inj Rs 480. Phloroglucinol + Trimethylphloroglucinol brands, packs and prices with source labels.'
+  },
+  'iron-sucrose-complex': {
+    title: 'Ivefer Price in Pakistan | Pharma Guide',
+    h1: 'Ivefer Price in Pakistan (Iron Sucrose Complex)',
+    desc: 'Ivefer price in Pakistan: Rs 2,250 for the 100mg/5ml injection, 5 ampoules. Iron Sucrose Complex brands, packs and prices.'
+  },
+  'montelukast-sodium': {
+    title: 'Montelukast Price in Pakistan | Pharma Guide',
+    h1: 'Montelukast Price in Pakistan (Montelukast Sodium)',
+    desc: 'Montelukast price in Pakistan: Aerokast 10mg Rs 480. Uses, dosage, side effects and brands, with packs and prices.'
+  },
+  'drotaverine-hydrochloride': {
+    title: 'Drotaverine Price in Pakistan | Pharma Guide',
+    h1: 'Drotaverine Price in Pakistan (Drotaverine Hydrochloride)',
+    desc: 'Drotaverine price in Pakistan: Relispa Tab Rs 235.30. Uses, dosage, side effects and brands, with packs and prices.'
+  },
+  'semaglutide': {
+    title: 'Semaglutide Price in Pakistan | Pharma Guide',
+    h1: 'Semaglutide Price in Pakistan',
+    desc: 'Semaglutide price in Pakistan: Semavi 3mg Rs 1,800, 7mg Rs 3,300. Uses, dosage, side effects and brands, with packs and prices.'
+  }
+};
+function seoOf(g) { return SEO_OVERRIDES[g.slug] || null; }
+
 function catOf(g) { return CATEGORY_OF[g.slug] || 'Other'; }
 
 var bySlug = {};
@@ -296,8 +334,9 @@ function renderDetail(g) {
       + '<span class="sku-note">' + esc(shortNote(s)) + '</span></div></div>';
   }).join('');
   var mfrs = mfrsOf(g);
+  var ov = seoOf(g);
   var html = '<a class="back-link" href="#/">&larr; Back to search</a>'
-    + '<div class="detail-head"><h1>' + esc(g.generic) + '</h1><div class="tclass">' + esc(g.tclass) + ' | ' + esc(catOf(g)) + '</div><p class="mfr-line">' + (mfrs.length > 1 ? 'Manufacturers: ' : 'Manufacturer: ') + esc(mfrs.join(' · ')) + '</p></div>'
+    + '<div class="detail-head"><h1>' + esc(ov ? ov.h1 : g.generic) + '</h1><div class="tclass">' + esc(g.tclass) + ' | ' + esc(catOf(g)) + '</div><p class="mfr-line">' + (mfrs.length > 1 ? 'Manufacturers: ' : 'Manufacturer: ') + esc(mfrs.join(' · ')) + '</p></div>'
     + '<h2 class="section-title">Brands, packs and prices</h2>'
     + '<p class="price-note">Prices: Pakistan market, in PKR.</p>'
     + '<div class="sku-list">' + rows + '</div>';
@@ -335,9 +374,9 @@ function renderDetail(g) {
     });
   });
   document.getElementById('homeView').hidden = true;
-  document.title = g.generic + ': Uses, Dosage, Side Effects, Brands & Price | Pharma Guide';
+  document.title = ov ? ov.title : g.generic + ': Uses, Dosage, Side Effects, Brands & Price | Pharma Guide';
   var meta = document.querySelector('meta[name="description"]');
-  meta.setAttribute('content', g.generic + ' (' + brands.join(', ') + '): uses, indications, dosage, side effects and warnings, plus packs and prices with source labels. Pharma Guide.');
+  meta.setAttribute('content', ov ? ov.desc : g.generic + ' (' + brands.join(', ') + '): uses, indications, dosage, side effects and warnings, plus packs and prices with source labels. Pharma Guide.');
   var ld = {
     "@context": "https://schema.org", "@type": "Drug", "name": g.generic, "alternateName": brands,
     "dosageForm": Array.from(new Set(g.skus.map(function (s) { return s.form; }))),

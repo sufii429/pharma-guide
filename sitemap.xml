@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pharma-guide.netlify.app/</loc></url>
+  <url><loc>https://pharma-guide.netlify.app/medicine/</loc></url>
+  <url><loc>https://pharma-guide.netlify.app/iron-injection/</loc></url>
+  <url><loc>https://pharma-guide.netlify.app/eye-drops/</loc></url>
+  <url><loc>https://pharma-guide.netlify.app/antibiotics/</loc></url>
   <url><loc>https://pharma-guide.netlify.app/medicine/aceclofenac/</loc></url>
   <url><loc>https://pharma-guide.netlify.app/medicine/acotiamide/</loc></url>
   <url><loc>https://pharma-guide.netlify.app/medicine/alcaftadine/</loc></url>

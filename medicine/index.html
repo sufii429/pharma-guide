@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Browse All Medicines | Pharma Guide</title>
+<meta name="description" content="Browse all 204 medicines on Pharma Guide by category, with uses, dosage, side effects, brands and prices in Pakistan." />
+<meta name="theme-color" content="#0071BC" />
+<link rel="canonical" href="https://pharma-guide.netlify.app/medicine/" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Nastaliq+Urdu:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+<style>
+:root{
+  --blue:#0071BC; --blue-dark:#205493; --blue-darker:#112E51;
+  --ink:#212121; --muted:#5B616B;
+  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F1F1F1; --soft2:#F7F9FA;
+  --line:#D6D7D9; --line-dark:#AEB6BF;
+  --drap-bg:#E1F3F8; --drap-tx:#205493;
+  --market-bg:#E7F4E4; --market-tx:#2E8540;
+  --derived-bg:#FFF1D2; --derived-tx:#6E5200;
+  --flag-bg:#F1F1F1; --flag-tx:#323A45;
+  --disc-bg:#323A45; --disc-tx:#FFFFFF;
+  --amber-bg:#FEF9E7; --amber-line:#E5D9A8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --blue:#6EA8E1; --blue-dark:#9DB9E8; --blue-darker:#C7D9F2;
+    --ink:#F1F1F1; --muted:#AEB6BF;
+    --bg:#14181D; --surface:#1D232B; --soft:#232A33; --soft2:#1D232B;
+    --line:#3D4555; --line-dark:#5B616B;
+    --drap-bg:#17384F; --drap-tx:#9ED6EE;
+    --market-bg:#1E3A24; --market-tx:#9BD3A8;
+    --derived-bg:#3D3413; --derived-tx:#F2D98C;
+    --flag-bg:#232A33; --flag-tx:#D6D7D9;
+    --disc-bg:#D6D7D9; --disc-tx:#212121;
+    --amber-bg:#2A2410; --amber-line:#5C4F1E;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.3}
+a{color:var(--blue)}
+button,select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* Masthead */
+.masthead{background:var(--bg);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:1040px;margin:0 auto;padding:14px 20px}
+.mast-top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand-lockup{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-lockup svg{flex:none;display:block}
+.brand-name{font-weight:800;font-size:20px;line-height:1.2;margin:0;color:var(--ink)}
+.wm-a{color:#0A2A5E}
+.wm-b{color:#F57C00}
+@media (prefers-color-scheme: dark){ .wm-a{color:#EAF2FA} .pg-bowl{fill:#5EA9E6} }
+.install-btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px;font-weight:600;font-size:15px;padding:10px 20px;cursor:pointer}
+.install-btn:hover{background:var(--blue-dark)}
+@media (prefers-color-scheme: dark){ .install-btn{color:#0B1526} .install-btn:hover{color:#0B1526} }
+.install-note{font-size:13.5px;color:var(--muted);margin:0;max-width:340px}
+
+main{max-width:1040px;margin:0 auto;padding:0 20px 48px}
+
+/* Hero, search-first home */
+.hero{max-width:760px;margin:0 auto;text-align:center;padding:44px 0 4px}
+.greet-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.greeting{font-size:20px;font-weight:600;margin:0}
+.text-btn{background:none;border:none;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;padding:6px 4px;text-decoration:underline;min-height:0}
+.hero-mark{display:block;margin:0 auto}
+.name-prompt{max-width:420px;margin:0;text-align:left}
+.name-prompt label{font-weight:600;font-size:15px;display:block;margin-bottom:10px}
+.name-row{display:flex;gap:10px;flex-wrap:wrap}
+.name-row input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid #757575;border-radius:4px;background:var(--surface);color:var(--ink);font-family:'Inter',sans-serif}
+.hero-title{font-size:42px;font-weight:800;margin:18px 0 6px;letter-spacing:-.5px}
+.hero-tag{color:var(--muted);font-size:17px;margin:0 auto 26px;max-width:560px}
+.hero-search{display:flex;gap:10px;flex-wrap:wrap}
+.hero-search input{flex:1 1 260px;font-size:18px;padding:15px 16px;border:1px solid #757575;border-radius:6px;background:var(--surface);color:var(--ink)}
+.search-go{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px;font-weight:600;font-size:16px;padding:10px 24px;cursor:pointer}
+.search-go:hover{background:var(--blue-dark)}
+@media (prefers-color-scheme: dark){ .search-go{color:#0B1526} .search-go:hover{color:#0B1526} }
+.search-clear{background:var(--surface);color:var(--ink);border:1px solid var(--line-dark);border-radius:4px;font-weight:600;padding:10px 16px;cursor:pointer}
+.result-count{margin:14px 2px 0;font-size:14.5px;color:var(--muted)}
+
+/* Sections, categories and most-searched */
+.section-title{font-size:20px;font-weight:700;margin:36px 0 12px}
+.band{max-width:900px;margin:0 auto}
+.band h2{font-size:17px;font-weight:700;margin:34px 0 10px;text-align:center}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cat-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cat-btn{background:var(--surface);border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;padding:8px 16px;cursor:pointer}
+.cat-btn:hover{border-color:var(--blue);color:var(--blue-dark)}
+.cat-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme: dark){ .cat-btn[aria-pressed="true"]{color:#0B1526} }
+.cat-btn .n{font-weight:400;opacity:.75}
+.results-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.results-head .section-title{margin-bottom:0}
+.mfr-line{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:18px;font-weight:600;line-height:1.35}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{text-decoration:underline;color:var(--blue-dark)}
+.card .brands{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{border:1px solid var(--line);background:var(--soft2);border-radius:4px;padding:2px 8px;font-size:12.5px;font-weight:600}
+.card .meta{font-size:13.5px;color:var(--muted)}
+.price-line{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.price-line b{font-size:16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.2px;padding:2px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.badge-drap{background:var(--drap-bg);color:var(--drap-tx)}
+.badge-market{background:var(--market-bg);color:var(--market-tx)}
+.badge-derived{background:var(--derived-bg);color:var(--derived-tx)}
+.badge-flag{background:var(--flag-bg);color:var(--flag-tx)}
+.badge-disc{background:var(--disc-bg);color:var(--disc-tx)}
+.open-link{font-weight:600;margin-top:6px;text-decoration:none}
+.open-link:hover{text-decoration:underline}
+
+/* Detail */
+.back-link{display:inline-block;margin-top:24px;font-weight:600;text-decoration:none;padding:8px 4px}
+.back-link:hover{text-decoration:underline}
+.detail-head{padding:10px 0 6px}
+.detail-head h1{margin:0;font-size:28px;font-weight:700;line-height:1.25}
+.detail-head .tclass{color:var(--muted);margin-top:6px;font-size:15px}
+.price-note{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.sku-list{border-top:1px solid var(--line);margin-top:6px}
+.sku-row{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+.sku-main{flex:1 1 220px;min-width:0}
+.sku-top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.sku-brand{font-weight:700}
+.sku-meta{color:var(--muted);font-size:14px}
+.sku-price{margin-left:auto;font-weight:700;white-space:nowrap}
+.sku-mfr{font-size:13px;color:var(--muted);margin-top:1px}
+.sku-note{flex-basis:100%;font-size:13px;color:var(--muted)}
+.flag-box{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:8px;padding:16px 18px;margin-top:24px}
+.flag-box h2{margin:0 0 6px;font-size:16px;font-weight:700}
+.flag-box ul{margin:0;padding-left:20px}
+.flag-box li{margin:4px 0}
+.acc{border:1px solid var(--line);border-radius:8px;margin-top:10px;background:var(--surface)}
+.acc summary{padding:14px 18px;font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s ease}
+.acc[open ] summary::after{transform:rotate(225deg)}
+.acc-body{padding:0 18px 16px}
+.acc-body p{margin:0 0 10px;white-space:normal}
+.acc-body p:last-child{margin-bottom:0}
+.acc-body ul{margin:0 0 10px;padding-left:20px}
+.acc-body li{margin:3px 0}
+.acc-body h4{margin:14px 0 6px;font-size:15px}
+.acc-body h4:first-child{margin-top:0}
+.source-line{font-size:13.5px;color:var(--muted);margin-top:14px}
+.empty{background:var(--soft2);border-radius:8px;padding:20px;margin-top:16px}
+
+/* Pack photos */
+.pack-thumb{flex:none;width:58px}
+.pack-thumb button{padding:0;border:1px solid var(--line);border-radius:6px;background:var(--soft2);cursor:pointer;overflow:hidden;display:block;width:58px;height:72px;min-height:0}
+.pack-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pack-soon{width:58px;height:72px;border:1px dashed var(--line-dark);border-radius:6px;background:var(--soft);color:var(--muted);font-size:9.5px;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.pack-more{font-size:11px;color:var(--blue);display:block;margin-top:3px;text-align:center}
+.lightbox{position:fixed;inset:0;background:rgba(10,15,20,.88);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:8px;background:#fff}
+.lightbox p{color:#fff;font-size:14px;margin:0;text-align:center}
+.lightbox button{background:#fff;color:#112E51;border:none;border-radius:6px;font-weight:700;padding:10px 22px;cursor:pointer;font-size:15px}
+
+/* Dose charts */
+.dose-intro{font-weight:500}
+.dose-sub{font-size:15px;font-weight:700;margin:16px 0 8px}
+.dose-table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 6px}
+.dose-table th{text-align:left;background:var(--soft2);border:1px solid var(--line);padding:7px 9px;font-size:13px}
+.dose-table td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+.dose-table td:first-child{font-weight:600}
+.clean-list{margin:0;padding-left:20px}
+.clean-list li{margin:4px 0}
+.adv-group{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.adv-group:first-child{border-top:none;padding-top:0;margin-top:0}
+
+/* Urdu pilot section (5 generics): Nastaliq, right-to-left */
+.acc-urdu summary span{font-family:'Noto Nastaliq Urdu',serif;font-weight:600;line-height:2.1;padding:2px 0}
+.urdu-body{font-family:'Noto Nastaliq Urdu',serif;font-size:15px;line-height:2.3;text-align:right}
+.urdu-body p{margin-bottom:16px}
+.urdu-body p:last-child{margin-bottom:0}
+
+footer{border-top:1px solid var(--line);background:var(--soft2);margin-top:16px}
+.footer-in{max-width:1040px;margin:0 auto;padding:22px 20px 30px;font-size:13.5px}
+.footer-in p{margin:4px 0;color:var(--muted)}
+.footer-in .f-brand{font-weight:700;font-size:15px;color:var(--ink)}
+
+@media (max-width:720px){
+  .sku-price{margin-left:0}
+  .masthead-in{padding:12px 16px}
+  main{padding:0 16px 40px}
+  .hero{padding-top:30px}
+  .hero-title{font-size:34px}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .acc summary::after{transition:none} }
+</style>
+<style>
+.urdu-read{margin:12px 0 0;font-family:'Noto Nastaliq Urdu',serif;font-size:17px;line-height:2.1}
+.urdu-read a{color:#0071BC;font-weight:600;text-decoration:none}
+.urdu-read a:hover{text-decoration:underline}
+[dir="rtl"] .detail-head h1,[dir="rtl"] .section-title{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}
+[dir="rtl"] .detail-head h1{font-size:26px}
+[dir="rtl"] .section-title{font-size:20px}
+.ur-body{font-family:'Noto Nastaliq Urdu',serif;font-size:15px;line-height:2.3;text-align:right}
+.ur-body p{margin-bottom:16px}
+.ur-body p:last-child{margin-bottom:0}
+[dir="rtl"] .hero-title,[dir="rtl"] .hero-tag{text-align:right}
+[dir="rtl"] .hero-search{direction:rtl}
+[dir="rtl"] .greeting{font-family:'Noto Nastaliq Urdu',serif}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="mast-top">
+      <a class="brand-lockup" href="/" aria-label="Pharma Guide, home"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="pgCapH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F56E00"/></linearGradient></defs><path fill="#F57C00" d="M2.5 25 C7 41 24 47 35 42 C41 38.5 45 29 47 18.5 C43 31 33 41 20.5 40.5 C11.5 40 5.5 33 2.5 25 Z"/><rect x="7" y="5" width="9" height="36" rx="4.5" fill="url(#pgCapH)"/><rect x="9.3" y="8.5" width="2.4" height="16" rx="1.2" fill="#FFFFFF" opacity="0.45"/><path class="pg-bowl" fill="#0A2A5E" d="M18.5 5 h10 a15 15 0 0 1 0 30 h-10 z"/><circle cx="28.7" cy="20" r="6" fill="#FFFFFF"/><rect x="28.7" y="18.3" width="14.8" height="3.4" fill="#FFFFFF"/><rect x="27.75" y="16.3" width="1.9" height="7.4" rx="0.5" fill="#0A2A5E"/><rect x="25" y="19.05" width="7.4" height="1.9" rx="0.5" fill="#0A2A5E"/></svg><span class="brand-name"><span class="wm-a">Pharma</span> <span class="wm-b">Guide</span></span></a>
+      <div>
+        <button class="install-btn" id="installBtn" type="button" hidden>Install app</button>
+        <p class="install-note" id="installNote">Tip: use your browser menu and choose &ldquo;Add to Home screen&rdquo; to install. After the first load, search keeps working offline.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<a class="back-link" href="/">&larr; Back to search</a><div class="detail-head"><h1>All medicines</h1></div>
+<p>All 204 generics on Pharma Guide, grouped by category. Each page lists brands, packs and prices with source labels.</p>
+<h2 class="section-title">Price guides</h2>
+<ul><li><a href="/iron-injection/">Iron Injection Price in Pakistan</a></li><li><a href="/eye-drops/">Eye Drops Price in Pakistan</a></li><li><a href="/antibiotics/">Antibiotics Price in Pakistan</a></li></ul>
+<h2 class="section-title">Allergy</h2>
+<ul><li><a href="/medicine/bilastine/">Bilastine</a></li><li><a href="/medicine/cetirizine-hcl/">Cetirizine HCl</a></li><li><a href="/medicine/desloratadine/">Desloratadine</a></li><li><a href="/medicine/fexofenadine-hcl/">Fexofenadine HCl</a></li><li><a href="/medicine/fexofenadine-hcl-pseudoephedrine-hcl/">Fexofenadine HCl + Pseudoephedrine HCl</a></li><li><a href="/medicine/levocetirizine/">Levocetirizine</a></li><li><a href="/medicine/loratadine/">Loratadine</a></li></ul>
+<h2 class="section-title">Anaemia &amp; Iron</h2>
+<ul><li><a href="/medicine/ferric-carboxymaltose-iron-as-ferric-carboxymaltose/">Ferric Carboxymaltose (iron as ferric carboxymaltose)</a></li><li><a href="/medicine/iron-iii-hydroxide-polymaltose-complex/">Iron (III) Hydroxide Polymaltose Complex</a></li><li><a href="/medicine/iron-iii-hydroxide-polymaltose-complex-folic-acid/">Iron (III) Hydroxide Polymaltose Complex + Folic Acid</a></li><li><a href="/medicine/iron-sucrose-complex/">Iron Sucrose Complex</a></li><li><a href="/medicine/polysaccharide-iron-complex/">Polysaccharide Iron Complex</a></li></ul>
+<h2 class="section-title">Antibiotics</h2>
+<ul><li><a href="/medicine/amikacin-sulphate/">Amikacin Sulphate</a></li><li><a href="/medicine/azithromycin/">Azithromycin</a></li><li><a href="/medicine/cefaclor-monohydrate/">Cefaclor (monohydrate)</a></li><li><a href="/medicine/cefadroxil/">Cefadroxil</a></li><li><a href="/medicine/cefazolin-sodium/">Cefazolin Sodium</a></li><li><a href="/medicine/cefepime/">Cefepime</a></li><li><a href="/medicine/cefixime/">Cefixime</a></li><li><a href="/medicine/cefoperazone-sulbactam/">Cefoperazone + Sulbactam</a></li><li><a href="/medicine/cefotaxime-sodium/">Cefotaxime Sodium</a></li><li><a href="/medicine/cefpodoxime-proxetil/">Cefpodoxime Proxetil</a></li><li><a href="/medicine/ceftazidime/">Ceftazidime</a></li><li><a href="/medicine/ceftizoxime-sodium/">Ceftizoxime sodium</a></li><li><a href="/medicine/ceftriaxone/">Ceftriaxone</a></li><li><a href="/medicine/ciprofloxacin/">Ciprofloxacin</a></li><li><a href="/medicine/ciprofloxacin-dexamethasone/">Ciprofloxacin + Dexamethasone</a></li><li><a href="/medicine/ciprofloxacin-lignocaine/">Ciprofloxacin + Lignocaine</a></li><li><a href="/medicine/clarithromycin/">Clarithromycin</a></li><li><a href="/medicine/fusidic-acid/">Fusidic Acid</a></li><li><a href="/medicine/fusidic-acid-hydrocortisone-acetate/">Fusidic Acid + Hydrocortisone Acetate</a></li><li><a href="/medicine/kanamycin-acid-sulphate-procaine-penicillin/">Kanamycin (Acid Sulphate) + Procaine Penicillin</a></li><li><a href="/medicine/kanamycin-sulphate/">Kanamycin Sulphate</a></li><li><a href="/medicine/levofloxacin/">Levofloxacin</a></li><li><a href="/medicine/lignocaine-bacitracin-polymyxin-b-neomycin/">Lignocaine + Bacitracin + Polymyxin B + Neomycin</a></li><li><a href="/medicine/linezolid/">Linezolid</a></li><li><a href="/medicine/lomefloxacin-hcl/">Lomefloxacin HCl</a></li><li><a href="/medicine/meropenem/">Meropenem</a></li><li><a href="/medicine/metronidazole/">Metronidazole</a></li><li><a href="/medicine/moxifloxacin/">Moxifloxacin</a></li><li><a href="/medicine/piperacillin-tazobactam/">Piperacillin + Tazobactam</a></li><li><a href="/medicine/rifaximin/">Rifaximin</a></li><li><a href="/medicine/tedizolid-phosphate/">Tedizolid Phosphate</a></li></ul>
+<h2 class="section-title">Antidiabetics</h2>
+<ul><li><a href="/medicine/empagliflozin/">Empagliflozin</a></li><li><a href="/medicine/empagliflozin-linagliptin/">Empagliflozin + Linagliptin</a></li><li><a href="/medicine/empagliflozin-linagliptin-metformin-hcl/">Empagliflozin + Linagliptin + Metformin HCl</a></li><li><a href="/medicine/empagliflozin-metformin-hcl/">Empagliflozin + Metformin HCl</a></li><li><a href="/medicine/glimepiride/">Glimepiride</a></li><li><a href="/medicine/glimepiride-metformin-hcl/">Glimepiride + Metformin HCl</a></li><li><a href="/medicine/semaglutide/">Semaglutide</a></li><li><a href="/medicine/sitagliptin/">Sitagliptin</a></li><li><a href="/medicine/sitagliptin-metformin-hcl/">Sitagliptin + Metformin HCl</a></li></ul>
+<h2 class="section-title">Antifungals</h2>
+<ul><li><a href="/medicine/clotrimazole/">Clotrimazole</a></li><li><a href="/medicine/fluconazole/">Fluconazole</a></li><li><a href="/medicine/miconazole-nitrate/">Miconazole Nitrate</a></li></ul>
+<h2 class="section-title">Antimalarials</h2>
+<ul><li><a href="/medicine/artemether/">Artemether</a></li><li><a href="/medicine/artemether-lumefantrine/">Artemether + Lumefantrine</a></li></ul>
+<h2 class="section-title">Cardiac</h2>
+<ul><li><a href="/medicine/amlodipine-valsartan/">Amlodipine + Valsartan</a></li><li><a href="/medicine/amlodipine-besylate/">Amlodipine Besylate</a></li><li><a href="/medicine/atorvastatin/">Atorvastatin</a></li><li><a href="/medicine/bempedoic-acid/">Bempedoic Acid</a></li><li><a href="/medicine/bisoprolol-fumarate/">Bisoprolol Fumarate</a></li><li><a href="/medicine/carvedilol/">Carvedilol</a></li><li><a href="/medicine/clopidogrel/">Clopidogrel</a></li><li><a href="/medicine/clopidogrel-aspirin/">Clopidogrel + Aspirin</a></li><li><a href="/medicine/finerenone/">Finerenone</a></li><li><a href="/medicine/isosorbide-5-mononitrate/">Isosorbide-5-Mononitrate</a></li><li><a href="/medicine/losartan-potassium/">Losartan Potassium</a></li><li><a href="/medicine/losartan-potassium-hydrochlorothiazide/">Losartan Potassium + Hydrochlorothiazide</a></li><li><a href="/medicine/metoprolol-succinate/">Metoprolol Succinate</a></li><li><a href="/medicine/nebivolol/">Nebivolol</a></li><li><a href="/medicine/nitroglycerin-glyceryl-trinitrate/">Nitroglycerin (Glyceryl Trinitrate)</a></li><li><a href="/medicine/olmesartan-medoxomil/">Olmesartan Medoxomil</a></li><li><a href="/medicine/olmesartan-medoxomil-amlodipine/">Olmesartan Medoxomil + Amlodipine</a></li><li><a href="/medicine/rosuvastatin/">Rosuvastatin</a></li><li><a href="/medicine/sacubitril-valsartan/">Sacubitril + Valsartan</a></li><li><a href="/medicine/spironolactone/">Spironolactone</a></li><li><a href="/medicine/spironolactone-furosemide/">Spironolactone + Furosemide</a></li><li><a href="/medicine/verapamil-hcl/">Verapamil HCl</a></li></ul>
+<h2 class="section-title">Gastrointestinal</h2>
+<ul><li><a href="/medicine/acotiamide/">Acotiamide</a></li><li><a href="/medicine/bacillus-clausii/">Bacillus clausii</a></li><li><a href="/medicine/cinitapride-as-hydrogen-tartrate/">Cinitapride (as hydrogen tartrate)</a></li><li><a href="/medicine/clostridium-butyricum-bifidobacterium/">Clostridium butyricum + Bifidobacterium</a></li><li><a href="/medicine/dexlansoprazole/">Dexlansoprazole</a></li><li><a href="/medicine/diloxanide-furoate-metronidazole/">Diloxanide Furoate + Metronidazole</a></li><li><a href="/medicine/dimenhydrinate/">Dimenhydrinate</a></li><li><a href="/medicine/diphenoxylate-hcl-atropine-sulfate/">Diphenoxylate HCl + Atropine Sulfate</a></li><li><a href="/medicine/domperidone/">Domperidone</a></li><li><a href="/medicine/doxylamine-succinate-pyridoxine-hcl/">Doxylamine Succinate + Pyridoxine HCl</a></li><li><a href="/medicine/drotaverine-hydrochloride/">Drotaverine Hydrochloride</a></li><li><a href="/medicine/esomeprazole/">Esomeprazole</a></li><li><a href="/medicine/famotidine/">Famotidine</a></li><li><a href="/medicine/famotidine-calcium-carbonate-magnesium-hydroxide/">Famotidine + Calcium Carbonate + Magnesium Hydroxide</a></li><li><a href="/medicine/granisetron/">Granisetron</a></li><li><a href="/medicine/itopride-hcl/">Itopride HCl</a></li><li><a href="/medicine/lactobacillus-acidophilus-bifidobacterium-streptococcus-thermophilus-lactobacillus-delbrueckii/">Lactobacillus acidophilus + Bifidobacterium + Streptococcus thermophilus + Lactobacillus delbrueckii</a></li><li><a href="/medicine/lansoprazole/">Lansoprazole</a></li><li><a href="/medicine/metoclopramide-resinate/">Metoclopramide Resinate</a></li><li><a href="/medicine/metronidazole-di-iodohydroxyquinoline/">Metronidazole + Di-Iodohydroxyquinoline</a></li><li><a href="/medicine/nitazoxanide/">Nitazoxanide</a></li><li><a href="/medicine/omeprazole/">Omeprazole</a></li><li><a href="/medicine/oral-rehydration-salts/">Oral Rehydration Salts</a></li><li><a href="/medicine/pantoprazole-sodium/">Pantoprazole Sodium</a></li><li><a href="/medicine/phloroglucinol-trimethylphloroglucinol/">Phloroglucinol + Trimethylphloroglucinol</a></li><li><a href="/medicine/prucalopride/">Prucalopride</a></li><li><a href="/medicine/rabeprazole-sodium/">Rabeprazole Sodium</a></li><li><a href="/medicine/sucralfate/">Sucralfate</a></li><li><a href="/medicine/vonoprazan/">Vonoprazan</a></li></ul>
+<h2 class="section-title">Neurology &amp; Psychiatry</h2>
+<ul><li><a href="/medicine/betahistine-dihydrochloride/">Betahistine dihydrochloride</a></li><li><a href="/medicine/duloxetine/">Duloxetine</a></li><li><a href="/medicine/escitalopram/">Escitalopram</a></li><li><a href="/medicine/haloperidol/">Haloperidol</a></li><li><a href="/medicine/lacosamide/">Lacosamide</a></li><li><a href="/medicine/lamotrigine/">Lamotrigine</a></li><li><a href="/medicine/levetiracetam/">Levetiracetam</a></li><li><a href="/medicine/levodopa-carbidopa-entacapone/">Levodopa + Carbidopa + Entacapone</a></li><li><a href="/medicine/mirogabalin/">Mirogabalin</a></li><li><a href="/medicine/pregabalin/">Pregabalin</a></li><li><a href="/medicine/risperidone/">Risperidone</a></li><li><a href="/medicine/sertraline-hcl/">Sertraline HCl</a></li></ul>
+<h2 class="section-title">Ophthalmic</h2>
+<ul><li><a href="/medicine/alcaftadine/">Alcaftadine</a></li><li><a href="/medicine/bimatoprost/">Bimatoprost</a></li><li><a href="/medicine/brimonidine-tartrate/">Brimonidine Tartrate</a></li><li><a href="/medicine/brimonidine-tartrate-timolol-maleate/">Brimonidine Tartrate + Timolol Maleate</a></li><li><a href="/medicine/carboxymethylcellulose-sodium/">Carboxymethylcellulose Sodium</a></li><li><a href="/medicine/chloramphenicol/">Chloramphenicol</a></li><li><a href="/medicine/cyclosporin/">Cyclosporin</a></li><li><a href="/medicine/dorzolamide-hcl-timolol-maleate/">Dorzolamide HCl + Timolol Maleate</a></li><li><a href="/medicine/fluorometholone/">Fluorometholone</a></li><li><a href="/medicine/fluorometholone-neomycin/">Fluorometholone + Neomycin</a></li><li><a href="/medicine/fluorometholone-acetate/">Fluorometholone Acetate</a></li><li><a href="/medicine/levobunolol-hcl/">Levobunolol HCl</a></li><li><a href="/medicine/moxifloxacin-dexamethasone/">Moxifloxacin + Dexamethasone</a></li><li><a href="/medicine/nepafenac/">Nepafenac</a></li><li><a href="/medicine/ofloxacin/">Ofloxacin</a></li><li><a href="/medicine/ofloxacin-prednisolone-acetate/">Ofloxacin + Prednisolone Acetate</a></li><li><a href="/medicine/olopatadine-hcl/">Olopatadine HCl</a></li><li><a href="/medicine/phenylephrine-hcl-pyrilamine-maleate/">Phenylephrine HCl + Pyrilamine Maleate</a></li><li><a href="/medicine/polyethylene-glycol-400-propylene-glycol/">Polyethylene Glycol 400 + Propylene Glycol</a></li><li><a href="/medicine/polyvinyl-alcohol/">Polyvinyl Alcohol</a></li><li><a href="/medicine/prednisolone-acetate/">Prednisolone Acetate</a></li><li><a href="/medicine/sulfacetamide-sodium-prednisolone-acetate/">Sulfacetamide Sodium + Prednisolone Acetate</a></li><li><a href="/medicine/tobramycin/">Tobramycin</a></li><li><a href="/medicine/tobramycin-dexamethasone/">Tobramycin + Dexamethasone</a></li><li><a href="/medicine/white-petrolatum-mineral-oil-lubricant-base/">White Petrolatum + Mineral Oil (lubricant base)</a></li></ul>
+<h2 class="section-title">Pain &amp; Inflammation</h2>
+<ul><li><a href="/medicine/aceclofenac/">Aceclofenac</a></li><li><a href="/medicine/bufexamac/">Bufexamac</a></li><li><a href="/medicine/bufexamac-neomycin-sulphate-nystatin/">Bufexamac + Neomycin Sulphate + Nystatin</a></li><li><a href="/medicine/diclofenac-diethylammonium/">Diclofenac Diethylammonium</a></li><li><a href="/medicine/diclofenac-potassium/">Diclofenac Potassium</a></li><li><a href="/medicine/diclofenac-sodium/">Diclofenac Sodium</a></li><li><a href="/medicine/diclofenac-sodium-misoprostol/">Diclofenac Sodium + Misoprostol</a></li><li><a href="/medicine/diclofenac-sodium-omeprazole/">Diclofenac Sodium + Omeprazole</a></li><li><a href="/medicine/eperisone-hcl/">Eperisone HCl</a></li><li><a href="/medicine/etoricoxib/">Etoricoxib</a></li><li><a href="/medicine/ketorolac-tromethamine/">Ketorolac Tromethamine</a></li><li><a href="/medicine/lignocaine/">Lignocaine</a></li><li><a href="/medicine/lignocaine-hcl/">Lignocaine HCl</a></li><li><a href="/medicine/lignocaine-hcl-adrenaline/">Lignocaine HCl + Adrenaline</a></li><li><a href="/medicine/lornoxicam/">Lornoxicam</a></li><li><a href="/medicine/nalbuphine-hcl/">Nalbuphine HCl</a></li><li><a href="/medicine/naproxen-sodium-esomeprazole/">Naproxen Sodium + Esomeprazole</a></li><li><a href="/medicine/paracetamol/">Paracetamol</a></li><li><a href="/medicine/paracetamol-caffeine/">Paracetamol + Caffeine</a></li><li><a href="/medicine/paracetamol-ibuprofen/">Paracetamol + Ibuprofen</a></li><li><a href="/medicine/paracetamol-orphenadrine-citrate/">Paracetamol + Orphenadrine Citrate</a></li><li><a href="/medicine/tapentadol/">Tapentadol</a></li><li><a href="/medicine/tizanidine/">Tizanidine</a></li><li><a href="/medicine/tramadol-paracetamol/">Tramadol + Paracetamol</a></li><li><a href="/medicine/tramadol-hcl/">Tramadol HCl</a></li><li><a href="/medicine/tramadol-hcl-dexketoprofen/">Tramadol HCl + Dexketoprofen</a></li></ul>
+<h2 class="section-title">Respiratory</h2>
+<ul><li><a href="/medicine/aminophylline-diphenhydramine-hcl-ammonium-chloride-menthol/">Aminophylline + Diphenhydramine HCl + Ammonium Chloride + Menthol</a></li><li><a href="/medicine/bambuterol-hcl/">Bambuterol HCl</a></li><li><a href="/medicine/dextromethorphan-hbr-diphenhydramine-hcl/">Dextromethorphan HBr + Diphenhydramine HCl</a></li><li><a href="/medicine/doxofylline/">Doxofylline</a></li><li><a href="/medicine/erdosteine/">Erdosteine</a></li><li><a href="/medicine/guaifenesin-menthol/">Guaifenesin + Menthol</a></li><li><a href="/medicine/ipratropium-bromide/">Ipratropium Bromide</a></li><li><a href="/medicine/ivy-leaf-extract-hedera-helix/">Ivy Leaf Extract (Hedera helix)</a></li><li><a href="/medicine/ivy-leaf-extract-thyme-extract-liquorice-extract/">Ivy Leaf Extract + Thyme Extract + Liquorice Extract</a></li><li><a href="/medicine/montelukast-sodium/">Montelukast Sodium</a></li><li><a href="/medicine/terbutaline-sulphate/">Terbutaline Sulphate</a></li><li><a href="/medicine/terbutaline-sulphate-guaiphenesin/">Terbutaline Sulphate + Guaiphenesin</a></li></ul>
+<h2 class="section-title">Urology</h2>
+<ul><li><a href="/medicine/d-mannose-cranberry-proanthocyanidins/">D-Mannose + Cranberry (Proanthocyanidins)</a></li><li><a href="/medicine/solifenacin-succinate/">Solifenacin Succinate</a></li><li><a href="/medicine/tamsulosin-hcl-dutasteride/">Tamsulosin HCl + Dutasteride</a></li></ul>
+<h2 class="section-title">Vitamins &amp; Supplements</h2>
+<ul><li><a href="/medicine/calcium-coral-red-algae-vitamin-d3-vitamin-k2-mk-7/">Calcium (Coral / Red Algae) + Vitamin D3 + Vitamin K2 (MK-7)</a></li><li><a href="/medicine/calcium-vitamin-c-vitamin-d3-vitamin-b6/">Calcium + Vitamin C + Vitamin D3 + Vitamin B6</a></li><li><a href="/medicine/cholecalciferol-vitamin-d3/">Cholecalciferol (Vitamin D3)</a></li><li><a href="/medicine/cod-liver-oil-omega-3/">Cod Liver Oil + Omega-3</a></li><li><a href="/medicine/elemental-calcium-vitamin-d3-vitamin-k2-mk-7/">Elemental Calcium + Vitamin D3 + Vitamin K2 (MK-7)</a></li><li><a href="/medicine/folate-as-6s-5-methyltetrahydrofolate-quatrefolic/">Folate as (6S)-5-Methyltetrahydrofolate (Quatrefolic)</a></li><li><a href="/medicine/ibandronic-acid-ibandronate-sodium/">Ibandronic Acid (Ibandronate Sodium)</a></li><li><a href="/medicine/mecobalamin/">Mecobalamin</a></li><li><a href="/medicine/multivitamin-multimineral-21-nutrients/">Multivitamin + Multimineral (21 nutrients)</a></li><li><a href="/medicine/multivitamin-multimineral-children-s-formula/">Multivitamin + Multimineral (Children&#39;s Formula)</a></li><li><a href="/medicine/multivitamin-multimineral-geriatric-formula/">Multivitamin + Multimineral (Geriatric Formula)</a></li><li><a href="/medicine/natural-eggshell-membrane-nem-vitamin-d3-vitamin-k2/">Natural Eggshell Membrane (NEM) + Vitamin D3 + Vitamin K2</a></li><li><a href="/medicine/ossein-mineral-complex/">Ossein Mineral Complex</a></li><li><a href="/medicine/ossein-mineral-complex-cholecalciferol-vitamin-d3/">Ossein Mineral Complex + Cholecalciferol (Vitamin D3)</a></li><li><a href="/medicine/vitamin-b-complex-glycerophosphates/">Vitamin B Complex + Glycerophosphates</a></li><li><a href="/medicine/vitamin-b-complex-vitamin-c-vitamin-e-zinc-folic-acid/">Vitamin B-Complex + Vitamin C + Vitamin E + Zinc + Folic Acid</a></li><li><a href="/medicine/vitamin-e-dl-alpha-tocopheryl-acetate/">Vitamin E (dl-alpha-Tocopheryl Acetate)</a></li><li><a href="/medicine/zinc-sulphate/">Zinc Sulphate</a></li></ul>
+<h2 class="section-title">Urdu pages</h2>
+<ul><li><a href="/ur/azithromycin/">Azithromycin</a></li><li><a href="/ur/calcium-vitamin-c-vitamin-d3-vitamin-b6/">Calcium + Vitamin C + Vitamin D3 + Vitamin B6</a></li><li><a href="/ur/cetirizine-hcl/">Cetirizine HCl</a></li><li><a href="/ur/ciprofloxacin/">Ciprofloxacin</a></li><li><a href="/ur/cod-liver-oil-omega-3/">Cod Liver Oil + Omega-3</a></li><li><a href="/ur/levocetirizine/">Levocetirizine</a></li><li><a href="/ur/loratadine/">Loratadine</a></li><li><a href="/ur/losartan-potassium/">Losartan Potassium</a></li><li><a href="/ur/montelukast-sodium/">Montelukast Sodium</a></li><li><a href="/ur/omeprazole/">Omeprazole</a></li><li><a href="/ur/paracetamol/">Paracetamol</a></li><li><a href="/ur/rosuvastatin/">Rosuvastatin</a></li><li><a href="/ur/tramadol-hcl/">Tramadol HCl</a></li><li><a href="/ur/vitamin-b-complex-vitamin-c-vitamin-e-zinc-folic-acid/">Vitamin B-Complex + Vitamin C + Vitamin E + Zinc + Folic Acid</a></li><li><a href="/ur/vitamin-e-dl-alpha-tocopheryl-acetate/">Vitamin E (dl-alpha-Tocopheryl Acetate)</a></li></ul>
+</main>
+<footer>
+  <div class="footer-in">
+    <p class="f-brand">Pharma Guide: an independent medicines reference.</p>
+    <p>Prices: Pakistan market prices, in PKR, DRAP-verified where labelled; others are market prices or derived figures, so verify before use. General information only, not medical advice.</p>
+    <p>Price and summary data compiled 5 Dec 2026 from distributor price data, the DRAP PharmaPrice Index and official product labels named on each page.</p>
+    <p><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>
