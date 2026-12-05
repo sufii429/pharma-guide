@@ -142,11 +142,11 @@ function renderList() {
   var list = DATA.generics.filter(matches);
   var html = list.map(function (g) {
     var brands = brandsOf(g);
-    return '<section class="card"><h3><a href="#/medicine/' + g.slug + '">' + esc(g.generic) + '</a></h3>'
+    return '<section class="card"><h3><a href="/medicine/' + g.slug + '/">' + esc(g.generic) + '</a></h3>'
       + '<div class="brands">' + brands.map(function (b) { return '<span class="chip">' + esc(b) + '</span>'; }).join('') + '</div>'
       + '<div class="meta">' + esc(g.tclass) + ' | ' + esc(catOf(g)) + ' | ' + g.skus.length + ' pack' + (g.skus.length > 1 ? 's' : '') + '</div>'
       + '<div class="price-line">From <b>' + fmt(minPrice(g)) + '</b> ' + badge(cheapestSku(g).price_info.label) + '</div>'
-      + '<a class="open-link" href="#/medicine/' + g.slug + '">View brands, prices and summary</a></section>';
+      + '<a class="open-link" href="/medicine/' + g.slug + '/">View brands, prices and summary</a></section>';
   }).join('');
   document.getElementById('cards').innerHTML = html;
   document.getElementById('emptyBox').hidden = list.length > 0;
@@ -357,18 +357,28 @@ function renderHome() {
 function route() {
   var h = location.hash || '#/';
   var m = h.match(/^#\/medicine\/(.+)$/);
-  if (m && bySlug[decodeURIComponent(m[1])]) renderDetail(bySlug[decodeURIComponent(m[1])]);
-  else renderHome();
+  if (m && bySlug[decodeURIComponent(m[1])]) {
+    /* Legacy hash URL: send the visitor to the real static page. */
+    location.replace('/medicine/' + decodeURIComponent(m[1]) + '/');
+    return;
+  }
+  renderHome();
 }
 window.addEventListener('hashchange', route);
 
-/* Deep link query: index.html#/?q=baromalt */
+/* Deep link query: index.html#/?q=baromalt or /?q=baromalt (the static
+   medicine pages submit their search form here). */
 (function () {
   var m = (location.hash || '').match(/[?&]q=([^&]+)/);
+  if (!m) m = (location.search || '').match(/[?&]q=([^&]+)/);
   if (m) { qInput.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); state.q = qInput.value.trim(); }
 })();
 renderList();
 route();
+if (state.q) {
+  var rsDeep = document.getElementById('resultsSection');
+  if (rsDeep && !rsDeep.hidden) rsDeep.scrollIntoView();
+}
 
 /* Pack photo lightbox */
 var lightbox = document.getElementById('lightbox'), lightboxImg = document.getElementById('lightboxImg'), lightboxCap = document.getElementById('lightboxCap');
