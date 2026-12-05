@@ -387,11 +387,18 @@ function renderDetail(g) {
   document.getElementById('ldDetail').textContent = JSON.stringify(ld);
   window.scrollTo(0, 0);
 }
+var HOME_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "name": "Pharma Guide", "url": "https://pharma-guide.netlify.app/", "description": "Search any medicine by brand or generic name: uses, dosage, side effects, brands and prices." },
+    { "@type": "Organization", "name": "Pharma Guide", "url": "https://pharma-guide.netlify.app/", "description": "Pharma Guide: an independent medicines reference." }
+  ]
+};
 function renderHome() {
   document.getElementById('detailView').hidden = true;
   document.getElementById('homeView').hidden = false;
   document.title = 'Pharma Guide | Medicine Uses, Dosage, Side Effects, Brands & Prices';
-  document.getElementById('ldDetail').textContent = '';
+  document.getElementById('ldDetail').textContent = JSON.stringify(HOME_LD);
 }
 function route() {
   var h = location.hash || '#/';

@@ -22,3 +22,60 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+
+# Canonical URL form is extensionless (Fix 8). Every .html / index.html
+# form 301s to its extensionless target. All rules are forced: a
+# non-forced redirect never fires when the .html file exists.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/index.html"
+  to = "/medicine/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/:slug/index.html"
+  to = "/medicine/:slug/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ur/:slug/index.html"
+  to = "/ur/:slug/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/iron-injection/index.html"
+  to = "/iron-injection/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eye-drops/index.html"
+  to = "/eye-drops/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/antibiotics/index.html"
+  to = "/antibiotics/"
+  status = 301
+  force = true
