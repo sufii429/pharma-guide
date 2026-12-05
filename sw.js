@@ -1,7 +1,7 @@
-/* Pharma Guide service worker (cache v5).
+/* Pharma Guide service worker (cache v6).
    Caches the app shell, data and pack photos on first load so search
    keeps working offline. Update CACHE when shipping new data. */
-var CACHE = 'pharma-guide-v5';
+var CACHE = 'pharma-guide-v6';
 var CORE = [
   "./",
   "index.html",
