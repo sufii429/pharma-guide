@@ -97,6 +97,8 @@ main{max-width:1040px;margin:0 auto;padding:0 20px 48px}
 .band h2{font-size:17px;font-weight:700;margin:34px 0 10px;text-align:center}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .cat-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+/* Reserve one chip row so a late JS re-render cannot shift the layout */
+#mostRow,#catGrid{min-height:41px}
 .cat-btn{background:var(--surface);border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;padding:8px 16px;cursor:pointer}
 .cat-btn:hover{border-color:var(--blue);color:var(--blue-dark)}
 .cat-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -233,6 +235,17 @@ footer{border-top:1px solid var(--line);background:var(--soft2);margin-top:16px}
           <button class="search-go" type="button" id="nameSave">Save</button>
         </div>
       </div>
+      <script>
+      /* Set the greeting state before first paint so the hero does not shift
+         when app.js loads; app.js applies the same state again on load. */
+      (function () {
+        var n = '';
+        try { n = localStorage.getItem('pharmaGuideName') || ''; } catch (e) {}
+        var g = document.getElementById('greetText'), p = document.getElementById('namePrompt'), c = document.getElementById('changeNameBtn');
+        if (n) { g.textContent = 'Hello, ' + n; p.hidden = true; c.hidden = false; }
+        else { g.textContent = 'Hello'; c.hidden = true; p.hidden = false; }
+      })();
+      </script>
       <svg class="hero-mark" width="76" height="76" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="pgCapM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F56E00"/></linearGradient></defs><path fill="#F57C00" d="M2.5 25 C7 41 24 47 35 42 C41 38.5 45 29 47 18.5 C43 31 33 41 20.5 40.5 C11.5 40 5.5 33 2.5 25 Z"/><rect x="7" y="5" width="9" height="36" rx="4.5" fill="url(#pgCapM)"/><rect x="9.3" y="8.5" width="2.4" height="16" rx="1.2" fill="#FFFFFF" opacity="0.45"/><path class="pg-bowl" fill="#0A2A5E" d="M18.5 5 h10 a15 15 0 0 1 0 30 h-10 z"/><circle cx="28.7" cy="20" r="6" fill="#FFFFFF"/><rect x="28.7" y="18.3" width="14.8" height="3.4" fill="#FFFFFF"/><rect x="27.75" y="16.3" width="1.9" height="7.4" rx="0.5" fill="#0A2A5E"/><rect x="25" y="19.05" width="7.4" height="1.9" rx="0.5" fill="#0A2A5E"/></svg>
       <h1 class="hero-title"><span class="wm-a">Pharma</span> <span class="wm-b">Guide</span></h1>
       <p class="hero-tag">Search any medicine by brand or generic name: uses, dosage, side effects, brands and prices.</p>
@@ -245,12 +258,12 @@ footer{border-top:1px solid var(--line);background:var(--soft2);margin-top:16px}
 
     <section class="band" aria-labelledby="mostH">
       <h2 id="mostH">Most searched</h2>
-      <div class="chip-row" id="mostRow" role="group" aria-label="Most searched categories"></div>
+      <div class="chip-row" id="mostRow" role="group" aria-label="Most searched categories"><button class="cat-btn" type="button" data-cat="Antibiotics" aria-pressed="false">Antibiotics <span class="n">(31)</span></button><button class="cat-btn" type="button" data-cat="Ophthalmic" aria-pressed="false">Ophthalmic <span class="n">(25)</span></button><button class="cat-btn" type="button" data-cat="Cardiac" aria-pressed="false">Cardiac <span class="n">(22)</span></button><button class="cat-btn" type="button" data-cat="Pain &amp; Inflammation" aria-pressed="false">Pain &amp; Inflammation <span class="n">(26)</span></button><button class="cat-btn" type="button" data-cat="Gastrointestinal" aria-pressed="false">Gastrointestinal <span class="n">(29)</span></button><button class="cat-btn" type="button" data-cat="Antidiabetics" aria-pressed="false">Antidiabetics <span class="n">(9)</span></button><button class="cat-btn" type="button" data-cat="Respiratory" aria-pressed="false">Respiratory <span class="n">(12)</span></button></div>
     </section>
 
     <section class="band" aria-labelledby="catH">
       <h2 id="catH">Browse by category</h2>
-      <div class="cat-grid" id="catGrid" role="group" aria-label="Therapeutic categories"></div>
+      <div class="cat-grid" id="catGrid" role="group" aria-label="Therapeutic categories"><button class="cat-btn" type="button" data-cat="Antibiotics" aria-pressed="false">Antibiotics <span class="n">(31)</span></button><button class="cat-btn" type="button" data-cat="Ophthalmic" aria-pressed="false">Ophthalmic <span class="n">(25)</span></button><button class="cat-btn" type="button" data-cat="Cardiac" aria-pressed="false">Cardiac <span class="n">(22)</span></button><button class="cat-btn" type="button" data-cat="Pain &amp; Inflammation" aria-pressed="false">Pain &amp; Inflammation <span class="n">(26)</span></button><button class="cat-btn" type="button" data-cat="Gastrointestinal" aria-pressed="false">Gastrointestinal <span class="n">(29)</span></button><button class="cat-btn" type="button" data-cat="Neurology &amp; Psychiatry" aria-pressed="false">Neurology &amp; Psychiatry <span class="n">(12)</span></button><button class="cat-btn" type="button" data-cat="Allergy" aria-pressed="false">Allergy <span class="n">(7)</span></button><button class="cat-btn" type="button" data-cat="Vitamins &amp; Supplements" aria-pressed="false">Vitamins &amp; Supplements <span class="n">(18)</span></button><button class="cat-btn" type="button" data-cat="Anaemia &amp; Iron" aria-pressed="false">Anaemia &amp; Iron <span class="n">(5)</span></button><button class="cat-btn" type="button" data-cat="Antidiabetics" aria-pressed="false">Antidiabetics <span class="n">(9)</span></button><button class="cat-btn" type="button" data-cat="Respiratory" aria-pressed="false">Respiratory <span class="n">(12)</span></button><button class="cat-btn" type="button" data-cat="Antimalarials" aria-pressed="false">Antimalarials <span class="n">(2)</span></button><button class="cat-btn" type="button" data-cat="Antifungals" aria-pressed="false">Antifungals <span class="n">(3)</span></button><button class="cat-btn" type="button" data-cat="Urology" aria-pressed="false">Urology <span class="n">(3)</span></button></div>
     </section>
 
     <section class="band" aria-labelledby="browseH">
