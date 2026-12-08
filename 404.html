@@ -1,56 +1,98 @@
 <!doctype html>
-<!-- DRAFT 404.html - Pharma Guide, audit fix 12 (seo-audit-2026-12-05.md §5.12). Prepared 6 Dec 2026. Deployed as deploy/404.html on 6 Dec 2026 on Mazeen's go. Tokens copied from deploy/index.html (CMS design system, --blue #0071BC, Inter). No em dash. -->
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="ODKbTtdkov1aNMUoyIS5BvmND1LS6MCkENWxqx2CbQg" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BDBWSSSZ5W"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-BDBWSSSZ5W');</script>
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<title>Page not found | Pharma Guide</title>
-<meta name="description" content="This page does not exist on Pharma Guide. Search any medicine by brand or generic name instead." />
+<title>Page Not Found | Pharma Guide</title>
+<meta name="description" content="The page you are looking for is not on this shelf. Search Pharma Guide for a medicine, or head back home." />
 <meta name="robots" content="noindex" />
-<link rel="canonical" href="https://pharma-guide.netlify.app/404.html" />
 <meta name="theme-color" content="#0071BC" />
+<link rel="manifest" href="/manifest.json" />
 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
 <style>
-:root{--blue:#0071BC;--blue-dark:#205493;--ink:#212121;--muted:#5B616B;--bg:#FFFFFF;--surface:#FFFFFF;--soft:#F1F1F1;--line:#D6D7D9;color-scheme:light dark}
-@media (prefers-color-scheme: dark){:root{--blue:#6EA8E1;--blue-dark:#9DB9E8;--ink:#F1F1F1;--muted:#AEB6BF;--bg:#14181D;--surface:#1D232B;--soft:#232A33;--line:#3D4555}}
+:root{--blue:#0071BC;--blue-dark:#205493;--ink:#212121;--muted:#5B616B;--bg:#FFFFFF;--surface:#FFFFFF;--soft:#F1F1F1;--soft2:#F7F9FA;--line:#D6D7D9;--line-dark:#AEB6BF;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--blue:#6EA8E1;--blue-dark:#9DB9E8;--ink:#F1F1F1;--muted:#AEB6BF;--bg:#14181D;--surface:#1D232B;--soft:#232A33;--soft2:#1D232B;--line:#3D4555;--line-dark:#5B616B}}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
 a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .masthead{background:var(--bg);border-bottom:1px solid var(--line)}
 .masthead-in{max-width:1040px;margin:0 auto;padding:14px 20px}
-.brand-lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-.brand-name{font-weight:800;font-size:1.25rem;color:var(--ink)}
-.wm-b{color:#F56E00}
-main{max-width:1040px;margin:0 auto;padding:48px 20px}
-h1{font-size:2rem;line-height:1.3;margin:0 0 12px}
-p{margin:0 0 16px;color:var(--muted)}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:4px}
-.btn:hover{background:var(--blue-dark)}
-.links{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.links a{margin-right:18px}
+.brand-lockup{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-name{font-weight:800;font-size:20px;line-height:1.2;margin:0;color:var(--ink)}
+.wm-a{color:#0A2A5E}
+.wm-b{color:#F57C00}
+@media (prefers-color-scheme: dark){.wm-a{color:#EAF2FA}}
+main{max-width:760px;margin:0 auto;padding:28px 20px 48px}
+.nf{text-align:center;padding-top:12px}
+.nf-code{font-size:64px;font-weight:800;line-height:1;margin:18px 0 6px}
+.nf-line{font-size:22px;font-weight:700;margin:0 0 10px}
+.nf p{color:var(--muted);max-width:520px;margin:0 auto 24px}
+.nf p.nf-code,.nf p.nf-line{color:var(--ink)}
+.btn{display:inline-block;background:var(--blue);color:#FFFFFF;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn:hover{background:var(--blue-dark);color:#FFFFFF}
+@media (prefers-color-scheme: dark){.btn{color:#0B1526}.btn:hover{color:#0B1526}}
+footer{border-top:1px solid var(--line);background:var(--soft2);margin-top:16px}
+.footer-in{max-width:1040px;margin:0 auto;padding:22px 20px 30px;font-size:13.5px}
+.footer-in p{margin:4px 0;color:var(--muted)}
+.footer-in .f-brand{font-weight:700;font-size:15px;color:var(--ink)}
 </style>
 </head>
 <body>
 <header class="masthead">
   <div class="masthead-in">
-    <a class="brand-lockup" href="/" aria-label="Pharma Guide, home"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="pgCapH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F56E00"/></linearGradient></defs><path fill="#F57C00" d="M2.5 25 C7 41 24 47 35 42 C41 38.5 45 29 47 18.5 C43 31 33 41 20.5 40.5 C11.5 40 5.5 33 2.5 25 Z"/><rect x="7" y="5" width="9" height="36" rx="4.5" fill="url(#pgCapH)"/><rect x="9.3" y="8.5" width="2.4" height="16" rx="1.2" fill="#FFFFFF" opacity="0.45"/><path fill="#0A2A5E" d="M18.5 5 h10 a15 15 0 0 1 0 30 h-10 z"/><circle cx="28.7" cy="20" r="6" fill="#FFFFFF"/><rect x="28.7" y="18.3" width="14.8" height="3.4" fill="#FFFFFF"/><rect x="27.75" y="16.3" width="1.9" height="7.4" rx="0.5" fill="#0A2A5E"/><rect x="25" y="19.05" width="7.4" height="1.9" rx="0.5" fill="#0A2A5E"/></svg><span class="brand-name"><span>Pharma</span> <span class="wm-b">Guide</span></span></a>
+    <a class="brand-lockup" href="/" aria-label="Pharma Guide, home"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="pgCapH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F56E00"/></linearGradient></defs><path fill="#F57C00" d="M2.5 25 C7 41 24 47 35 42 C41 38.5 45 29 47 18.5 C43 31 33 41 20.5 40.5 C11.5 40 5.5 33 2.5 25 Z"/><rect x="7" y="5" width="9" height="36" rx="4.5" fill="url(#pgCapH)"/><rect x="9.3" y="8.5" width="2.4" height="16" rx="1.2" fill="#FFFFFF" opacity="0.45"/><path fill="#0A2A5E" d="M18.5 5 h10 a15 15 0 0 1 0 30 h-10 z"/><circle cx="28.7" cy="20" r="6" fill="#FFFFFF"/><rect x="28.7" y="18.3" width="14.8" height="3.4" fill="#FFFFFF"/><rect x="27.75" y="16.3" width="1.9" height="7.4" rx="0.5" fill="#0A2A5E"/><rect x="25" y="19.05" width="7.4" height="1.9" rx="0.5" fill="#0A2A5E"/></svg><span class="brand-name"><span class="wm-a">Pharma</span> <span class="wm-b">Guide</span></span></a>
   </div>
 </header>
+
 <main>
-  <h1>Page not found</h1>
-  <p>The page you asked for does not exist on Pharma Guide. It may have moved, or the link may have a typo.</p>
-  <p><a class="btn" href="/">Search medicines</a></p>
-  <div class="links">
-    <a href="/medicine/">Browse all medicines</a>
-    <a href="/iron-injection/">Iron injection prices</a>
-    <a href="/eye-drops/">Eye drops prices</a>
-    <a href="/antibiotics/">Antibiotics prices</a>
+  <div class="nf">
+    <svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="A spilled bottle of syrup" style="max-width:100%;height:auto">
+      <ellipse cx="132" cy="170" rx="98" ry="8" fill="#000000" opacity="0.06"/>
+      <ellipse cx="218" cy="174" rx="88" ry="13" fill="#F59E0B" opacity="0.8"/>
+      <ellipse cx="228" cy="172" rx="50" ry="8" fill="#D97706" opacity="0.5"/>
+      <circle cx="118" cy="180" r="4" fill="#F59E0B"/>
+      <circle cx="308" cy="168" r="3.5" fill="#F59E0B"/>
+      <g transform="rotate(10 130 122)">
+        <rect x="45" y="89" width="150" height="66" rx="16" fill="#FBD38D" stroke="#B45309" stroke-width="3"/>
+        <path d="M195 89 L222 105 L222 139 L195 155 Z" fill="#FBD38D" stroke="#B45309" stroke-width="3"/>
+        <rect x="222" y="107" width="10" height="30" fill="#B45309"/>
+        <rect x="70" y="101" width="95" height="42" rx="6" fill="#FFFFFF"/>
+        <rect x="82" y="117" width="22" height="7" rx="3.5" fill="#0A2A5E"/>
+        <rect x="89.5" y="109.5" width="7" height="22" rx="3.5" fill="#0A2A5E"/>
+        <rect x="112" y="112" width="42" height="5" rx="2.5" fill="#D6D7D9"/>
+        <rect x="112" y="123" width="32" height="5" rx="2.5" fill="#D6D7D9"/>
+        <rect x="58" y="97" width="46" height="9" rx="4.5" fill="#FFFFFF" opacity="0.55"/>
+      </g>
+      <path d="M238 140 C 248 150, 242 156, 252 164" stroke="#F59E0B" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g transform="rotate(35 268 156)">
+        <rect x="253" y="145" width="30" height="22" rx="5" fill="#F56E00"/>
+        <rect x="259" y="148" width="3.5" height="16" rx="1.75" fill="#FFFFFF" opacity="0.45"/>
+        <rect x="266" y="148" width="3.5" height="16" rx="1.75" fill="#FFFFFF" opacity="0.45"/>
+      </g>
+    </svg>
+    <p class="nf-code">404</p>
+    <p class="nf-line">This page spilled.</p>
+    <p>The page you are looking for is not on this shelf. Try searching for a medicine, or head back home.</p>
+    <a class="btn" href="/">Back to Home</a>
   </div>
 </main>
+
+<footer>
+  <div class="footer-in">
+    <p class="f-brand">Pharma Guide: an independent medicines reference.</p>
+    <p>Prices: Pakistan market prices, in PKR, DRAP-verified where labelled; others are market prices or derived figures, so verify before use. General information only, not medical advice.</p>
+    <p><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a></p>
+  </div>
+</footer>
 </body>
 </html>
