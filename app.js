@@ -174,9 +174,11 @@ function matches(g) {
 }
 function renderList() {
   var rs = document.getElementById('resultsSection');
+  var ms = document.getElementById('mostSection'), cs = document.getElementById('catSection');
   syncChips();
-  if (!state.q && !state.cat) { rs.hidden = true; return; }
+  if (!state.q && !state.cat) { rs.hidden = true; if (ms) ms.hidden = false; if (cs) cs.hidden = false; return; }
   rs.hidden = false;
+  if (ms) ms.hidden = true; if (cs) cs.hidden = true;
   var list = DATA.generics.filter(matches);
   var html = list.map(function (g) {
     var brands = brandsOf(g);

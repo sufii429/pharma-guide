@@ -256,12 +256,25 @@ footer{border-top:1px solid var(--line);background:var(--soft2);margin-top:16px}
       </form>
     </section>
 
-    <section class="band" aria-labelledby="mostH">
+    <section id="resultsSection" hidden>
+      <div class="results-head">
+        <h2 class="section-title" id="listTitle">Search results</h2>
+        <button class="search-clear" type="button" id="clearBtn">Clear search</button>
+      </div>
+      <p class="result-count" id="resultCount" role="status"></p>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="emptyBox" hidden>
+        <strong>No medicine matches that search.</strong>
+        <p>Check the spelling, or try the generic name. You can also clear the search and browse by category above.</p>
+      </div>
+    </section>
+
+    <section class="band" id="mostSection" aria-labelledby="mostH">
       <h2 id="mostH">Most searched</h2>
       <div class="chip-row" id="mostRow" role="group" aria-label="Most searched categories"><button class="cat-btn" type="button" data-cat="Antibiotics" aria-pressed="false">Antibiotics <span class="n">(31)</span></button><button class="cat-btn" type="button" data-cat="Ophthalmic" aria-pressed="false">Ophthalmic <span class="n">(25)</span></button><button class="cat-btn" type="button" data-cat="Cardiac" aria-pressed="false">Cardiac <span class="n">(22)</span></button><button class="cat-btn" type="button" data-cat="Pain &amp; Inflammation" aria-pressed="false">Pain &amp; Inflammation <span class="n">(26)</span></button><button class="cat-btn" type="button" data-cat="Gastrointestinal" aria-pressed="false">Gastrointestinal <span class="n">(29)</span></button><button class="cat-btn" type="button" data-cat="Antidiabetics" aria-pressed="false">Antidiabetics <span class="n">(9)</span></button><button class="cat-btn" type="button" data-cat="Respiratory" aria-pressed="false">Respiratory <span class="n">(12)</span></button></div>
     </section>
 
-    <section class="band" aria-labelledby="catH">
+    <section class="band" id="catSection" aria-labelledby="catH">
       <h2 id="catH">Browse by category</h2>
       <div class="cat-grid" id="catGrid" role="group" aria-label="Therapeutic categories"><button class="cat-btn" type="button" data-cat="Antibiotics" aria-pressed="false">Antibiotics <span class="n">(31)</span></button><button class="cat-btn" type="button" data-cat="Ophthalmic" aria-pressed="false">Ophthalmic <span class="n">(25)</span></button><button class="cat-btn" type="button" data-cat="Cardiac" aria-pressed="false">Cardiac <span class="n">(22)</span></button><button class="cat-btn" type="button" data-cat="Pain &amp; Inflammation" aria-pressed="false">Pain &amp; Inflammation <span class="n">(26)</span></button><button class="cat-btn" type="button" data-cat="Gastrointestinal" aria-pressed="false">Gastrointestinal <span class="n">(29)</span></button><button class="cat-btn" type="button" data-cat="Neurology &amp; Psychiatry" aria-pressed="false">Neurology &amp; Psychiatry <span class="n">(12)</span></button><button class="cat-btn" type="button" data-cat="Allergy" aria-pressed="false">Allergy <span class="n">(7)</span></button><button class="cat-btn" type="button" data-cat="Vitamins &amp; Supplements" aria-pressed="false">Vitamins &amp; Supplements <span class="n">(18)</span></button><button class="cat-btn" type="button" data-cat="Anaemia &amp; Iron" aria-pressed="false">Anaemia &amp; Iron <span class="n">(5)</span></button><button class="cat-btn" type="button" data-cat="Antidiabetics" aria-pressed="false">Antidiabetics <span class="n">(9)</span></button><button class="cat-btn" type="button" data-cat="Respiratory" aria-pressed="false">Respiratory <span class="n">(12)</span></button><button class="cat-btn" type="button" data-cat="Antimalarials" aria-pressed="false">Antimalarials <span class="n">(2)</span></button><button class="cat-btn" type="button" data-cat="Antifungals" aria-pressed="false">Antifungals <span class="n">(3)</span></button><button class="cat-btn" type="button" data-cat="Urology" aria-pressed="false">Urology <span class="n">(3)</span></button></div>
     </section>
@@ -288,18 +301,6 @@ footer{border-top:1px solid var(--line);background:var(--soft2);margin-top:16px}
       </div>
     </section>
 
-    <section id="resultsSection" hidden>
-      <div class="results-head">
-        <h2 class="section-title" id="listTitle">Search results</h2>
-        <button class="search-clear" type="button" id="clearBtn">Clear search</button>
-      </div>
-      <p class="result-count" id="resultCount" role="status"></p>
-      <div class="cards" id="cards"></div>
-      <div class="empty" id="emptyBox" hidden>
-        <strong>No medicine matches that search.</strong>
-        <p>Check the spelling, or try the generic name. You can also clear the search and browse by category above.</p>
-      </div>
-    </section>
   </div>
 
   <article id="detailView" hidden></article>
