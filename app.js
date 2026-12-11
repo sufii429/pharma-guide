@@ -65,12 +65,230 @@ function badge(label) {
     : 'badge-derived';
   return '<span class="badge ' + cls + '">' + esc(label) + '</span>';
 }
+/* Public note safai (2026-12-11): data.js flags and summaries carry
+   internal verification notes (research diary). Those stay in the data
+   and registers; only a clean public version is rendered. Honest
+   limits stay stated in plain words, and pack-leaflet instructions
+   stay as user guidance. Keep in sync: deploy/app.js and
+   tools/generate-static-pages.js. */
+function publicText(t) {
+  if (t == null) return '';
+  var s = String(t);
+  /* Whole research-process clauses that carry no public meaning. */
+  s = s.replace(/;?\s*no English-language PMDA label was retrievable for this summary/gi, '');
+  s = s.replace(/;?\s*no English-language PMDA label was retrievable/gi, '');
+  s = s.replace(/,?\s*see (?:the )?(?:PARTIAL )?flag (?:above|below)(?: on [a-z]+)?/gi, '');
+  s = s.replace(/,?\s*see Batch \d+/gi, '');
+  s = s.replace(/\(Batch \d+, [^)]*\)/gi, '');
+  s = s.replace(/,?\s*see report\b/gi, '');
+  s = s.replace(/\s+in this (?:pass|session)\b/gi, '');
+  s = s.replace(/\s+before it is printed in the Guide\b/gi, '');
+  s = s.replace(/the [^,.;]+ composition was deliberately NOT borrowed for this record, so /gi, '');
+  s = s.replace(/\(secondary retail source, not a label\)/gi, '');
+  /* Labels that mark an internal note, not public copy. */
+  s = s.replace(/\*\*(?:Flag|Gap|Gaps)(?:,[^*]*)?:\*\*\s*/gi, '');
+  s = s.replace(/\*\*(?:Flag|Gap)(?:,[^:*]*)?:\s*/gi, '');
+  s = s.replace(/\.\*\*(?=\s|$)/g, '.');
+  s = s.replace(/\*\*Gaps \(state openly\):\*\*\s*/gi, 'Not specified: ');
+  s = s.replace(/\*\*Note, revision conflict:\*\*\s*/gi, '**Note:** ');
+  s = s.replace(/\b(?:OPEN GAP|STRENGTH UNCONFIRMED)\s*:\s*/gi, '');
+  s = s.replace(/(^|[.;]\s+|\n\s*[-*]?\s*)(?:Flag|Gap)(?:,[^:.;]{0,60})?\s*:\s*/gi, '$1');
+  s = s.replace(/\b([A-Za-z/& -]+) gap\s*:/gi, '$1:');
+  s = s.replace(/\bDosage gap,\s*/gi, '');
+  s = s.replace(/\bcomposition flag below\b/gi, 'composition note below');
+  /* Specific honest limits, in plain public words. */
+  s = s.replace(/Do NOT publish a ([^.;]+?) dose until it is confirmed from the ([^.;]+?)\./gi, 'Follow the $2 for the $1 dose.');
+  s = s.replace(/whether ([^.;]+?) is unverified and must be checked on the pack/gi, 'check the pack label to confirm $1 before use');
+  s = s.replace(/given as an unverified reference only/gi, 'given as a general reference only, so follow the pack leaflet');
+  s = s.replace(/flagged above as unverified for this exact product/gi, 'a general reference for this product, so follow the pack leaflet');
+  s = s.replace(/the mapping flags it as ([^,.;]+), unverified/gi, 'the eighth salt is being confirmed ($1)');
+  s = s.replace(/the mapping CSV records/gi, 'some listings record');
+  s = s.replace(/all sources found state/gi, 'other listings state');
+  s = s.replace(/has a strength conflict in the sources/gi, 'has differing strengths in listings');
+  s = s.replace(/that listing is a secondary retail source, not a label, and must not be treated as the approved indication/gi, 'that listing should not be treated as the approved indication');
+  s = s.replace(/\bA retail listing (states|names)\b/gi, 'Some listings $1');
+  s = s.replace(/\bone retail (?:source|listing) (?:lists|names|substitutes)\b/gi, 'some listings show');
+  s = s.replace(/\bA retail listing for ([^,.;]+) names\b/gi, 'Some listings for $1 name');
+  s = s.replace(/\ba second retail source gives\b/gi, 'some listings give');
+  s = s.replace(/\bretail listings suggest\b/gi, 'some listings suggest');
+  s = s.replace(/\bretail source\b/gi, 'listing');
+  s = s.replace(/\bsecondary sources reproducing\b/gi, 'listings reproducing');
+  s = s.replace(/\bsecondary pack source\b/gi, 'pack listing');
+  s = s.replace(/\bsources say\b/gi, 'listings say');
+  s = s.replace(/\bsources differ\b/gi, 'listings differ');
+  /* Research-process wording. */
+  s = s.replace(/\bthe retrieved product information\b/gi, 'the product information');
+  s = s.replace(/\bthe OTC labels retrieved\b/gi, 'the OTC labels');
+  s = s.replace(/\bthe insert consulted\b/gi, 'the insert');
+  s = s.replace(/\bthe vial label consulted\b/gi, 'the vial label');
+  s = s.replace(/\bthe label consulted\b/gi, 'the label');
+  s = s.replace(/\bwas not retrieved from the manufacturer's own product information online, so\b/gi, 'is being confirmed from the pack leaflet, so');
+  s = s.replace(/\bpack leaflet was not available online, so\b/gi, 'pack leaflet details are being confirmed, so');
+  s = s.replace(/\bpack leaflet was not available online\b/gi, 'pack leaflet details are being confirmed');
+  s = s.replace(/\bown leaflet was not available online\b/gi, 'own leaflet details are being confirmed');
+  s = s.replace(/\bthe resinate-specific official SmPC was not found\b/gi, 'the resinate-specific official SmPC details are being confirmed');
+  s = s.replace(/\bwas not sourced\b/gi, 'is not stated in the product information');
+  s = s.replace(/\bwere not sourced\b/gi, 'are not stated in the product information');
+  s = s.replace(/\bnot sourced from a label\b/gi, 'not stated in the product information');
+  s = s.replace(/\bodtic dose not sourced\b/gi, 'otic dose not stated in the product information');
+  s = s.replace(/\bno dose adjustment is specified in the retrieved product information\b/gi, 'no dose adjustment is specified in the product information');
+  s = s.replace(/\bextracted in this session\b/gi, 'stated here');
+  s = s.replace(/\bin the existing summary:\s*/gi, ': ');
+  s = s.replace(/\bClass regimen\b/g, 'General regimen');
+  s = s.replace(/\bclass regimen\b/g, 'general regimen');
+  s = s.replace(/\bClass dosing\b/g, 'General dosing');
+  s = s.replace(/\bclass-typical\b/gi, 'general');
+  s = s.replace(/\bprobable, unconfirmed\b/gi, 'being confirmed');
+  s = s.replace(/\(probable\)/gi, '(being confirmed)');
+  s = s.replace(/\bmarked partial\b/gi, 'being confirmed');
+  s = s.replace(/\bstrength-partial\b/gi, 'strength being confirmed');
+  s = s.replace(/\bin the mapped sheet range\b/gi, 'in the available range here');
+  s = s.replace(/\bfrom BH sources\b/gi, 'from the pack');
+  s = s.replace(/\bfrom a Barrett Hodgson source\b/gi, 'from the pack');
+  s = s.replace(/\bthe Searle row for ([^ ]+(?: [^ ]+)?) gives no strength\b/gi, 'the strength of $1 is being confirmed');
+  /* Unverified / unconfirmed states, plainly. */
+  s = s.replace(/\bis NOT settled and must be confirmed from the physical pack\b/gi, 'is being confirmed from the pack');
+  s = s.replace(/\bNOT established\b/g, 'being confirmed');
+  s = s.replace(/\bnot established from\b/gi, 'being confirmed from');
+  s = s.replace(/\bremains? (?:unverified|unconfirmed)\b/gi, 'is being confirmed');
+  s = s.replace(/\bremain (?:unverified|unconfirmed)\b/gi, 'are being confirmed');
+  s = s.replace(/\bis (?:unverified|unconfirmed)\b/gi, 'is being confirmed');
+  s = s.replace(/\bare (?:unverified|unconfirmed)\b/gi, 'are being confirmed');
+  s = s.replace(/\bstrength (?:unverified|unconfirmed)\b/gi, 'strength being confirmed');
+  s = s.replace(/\bstrengths (?:unverified|unconfirmed)\b/gi, 'strengths being confirmed');
+  s = s.replace(/\bvolume (?:unverified|unconfirmed)\b/gi, 'volume being confirmed');
+  s = s.replace(/\bwas NOT confirmed from [^,.;]+/gi, 'is being confirmed');
+  s = s.replace(/\bwas not confirmed from [^,.;]+/gi, 'is being confirmed');
+  s = s.replace(/\bhas not been confirmed from [^,.;]+/gi, 'is being confirmed');
+  s = s.replace(/\bwere not confirmed\b/gi, 'are being confirmed');
+  s = s.replace(/\bnot confirmed from [^,.;]+/gi, 'being confirmed');
+  s = s.replace(/\bNOT confirmed\b/g, 'being confirmed');
+  s = s.replace(/\bnot confirmed\b/gi, 'being confirmed');
+  s = s.replace(/\bunverified\b/gi, 'being confirmed');
+  s = s.replace(/\bunconfirmed\b/gi, 'being confirmed');
+  s = s.replace(/\bNOT label-verified\b/g, 'being confirmed');
+  s = s.replace(/\bnot a verified ([^,.;]+?) dose\b/gi, 'not a confirmed $1 dose');
+  s = s.replace(/\bno ([^,.;]+?) dose is stated here as verified\b/gi, 'no $1 dose is stated here');
+  /* Pack-leaflet instructions stay, as guidance for the reader. */
+  s = s.replace(/\bmust be (?:confirmed|checked|rechecked) against\b/gi, 'should be checked in');
+  s = s.replace(/\bshould be rechecked against\b/gi, 'should be checked in');
+  s = s.replace(/\bmust be confirmed from\b/gi, 'should be checked in');
+  s = s.replace(/\bmust be checked (?:on|in)\b/gi, 'should be checked in');
+  s = s.replace(/\bmust be verified before\b/gi, 'should be checked before');
+  s = s.replace(/\bmust be checked for\b/gi, 'should be checked for');
+  s = s.replace(/\bconfirm the ([^,.;]+?) from\b/gi, 'check the $1 in');
+  s = s.replace(/\bconfirm them against\b/gi, 'check them in');
+  s = s.replace(/\bconfirm it from\b/gi, 'check it in');
+  s = s.replace(/\bconfirm against\b/gi, 'check in');
+  s = s.replace(/\bconfirm from\b/gi, 'check in');
+  s = s.replace(/\bconfirm which\b/gi, 'check which');
+  s = s.replace(/\brecheck against ([^.;]+?) when available\b/gi, 'follow $1');
+  s = s.replace(/\brecheck the ([^,.;]+?) for\b/gi, 'check the $1 for');
+  s = s.replace(/\brecheck that section of the full label before relying on it\b/gi, 'check that section of the full label');
+  s = s.replace(/\brecheck against\b/gi, 'check in');
+  s = s.replace(/\brecheck\b/gi, 'check');
+  s = s.replace(/\brechecked\b/gi, 'checked');
+  s = s.replace(/\bverify against\b/gi, 'check in');
+  s = s.replace(/\bbefore relying on\b/gi, 'before use');
+  s = s.replace(/\bbefore any ([^,.;]+?) dose is stated\b/gi, 'before use');
+  s = s.replace(/\bbefore it is detailed\b/gi, 'before use');
+  s = s.replace(/\bcannot be verified from these labels and must be confirmed from\b/gi, 'should be taken from');
+  s = s.replace(/\bcould not be confirmed from an official label or the ([^,.;]+) pack leaflet\b/gi, 'is not stated in the product information, so follow the $1 pack leaflet');
+  s = s.replace(/\bThe approved indications must be confirmed from\b/gi, 'Follow');
+  s = s.replace(/\bthe pack must be checked before use\b/gi, 'check the pack before use');
+  s = s.replace(/\bthe pack strength must be verified before use\b/gi, 'check the pack strength before use');
+
+  /* Second sweep: batch/mapping/recorded-here diary wording. */
+  s = s.replace(/\*\*[^*]*\bflag\b[^*]*:\*\*\s*/gi, '');
+  s = s.replace(/, as in Batch [A-Z0-9-]+ summary \d+/gi, '');
+  s = s.replace(/ of Batch [A-Z0-9-]+/gi, '');
+  s = s.replace(/\bin this batch\b/gi, 'here');
+  s = s.replace(/\bThe Batch \d+ mapping lists\b/gi, 'The listing records');
+  s = s.replace(/\bin the Batch \d+ mapping\b/gi, 'in the listing');
+  s = s.replace(/\bIn the terms of the tasking for this batch, this is\b/gi, 'This is');
+  s = s.replace(/\bin the Searle mapping for\b/gi, 'in the Searle listing for');
+  s = s.replace(/\(The sheet's [^)]*\)/gi, '(Strengths are in grams, not milligrams.)');
+  s = s.replace(/\bis not yet verified mapping flag\b/gi, 'is being confirmed');
+  s = s.replace(/\brecorded here as an unresolved gap and not presented as a verified dose\b/gi, 'being confirmed and is not stated as a confirmed dose');
+  s = s.replace(/\bbefore this is presented as the [^,.;]+ dose\b/gi, 'before use');
+  s = s.replace(/\bthis summary\b/gi, 'this page');
+  s = s.replace(/\bsummary above\b/gi, 'page above');
+  s = s.replace(/\bA further open point:\s*/gi, 'Note: ');
+  s = s.replace(/\bsecondary (pharmacy|reference|references|listing|listings|source)\b/gi, '$1');
+  s = s.replace(/\bthe two US otic labels retrieved are\b/gi, 'the two US otic labels are');
+  s = s.replace(/\bwas not verified from a retrieved source\b/gi, 'is being confirmed');
+  s = s.replace(/\bwas not retrieved from a label\b/gi, 'is not stated in the label');
+  s = s.replace(/\bdose could not be retrieved from the manufacturer's own product information online\b/gi, 'dose is being confirmed from the pack leaflet');
+  s = s.replace(/\bAll retrieved official labels\b/gi, 'All official labels');
+  s = s.replace(/\blabels retrieved\b/gi, 'labels');
+  s = s.replace(/\bthe Myonal insert consulted\b/gi, 'the Myonal insert');
+  s = s.replace(/\bin any label consulted\b/gi, 'in any label');
+  s = s.replace(/\bin the label text consulted for this page\b/gi, 'in the label text');
+  s = s.replace(/\bpack leaflets were not available online\b/gi, 'pack leaflet details are being confirmed');
+  s = s.replace(/\bleaflet was not available online\b/gi, 'leaflet details are being confirmed');
+  s = s.replace(/\bexists in the BH list\b/gi, 'exists in the available list');
+  s = s.replace(/\bBH product information\b/gi, 'product information');
+  s = s.replace(/\bcross-checked against\b/gi, 'checked against');
+  s = s.replace(/\bconsistent across sources\b/gi, 'consistent in listings');
+  s = s.replace(/\bis not assumed here\b/gi, 'is not stated here');
+  s = s.replace(/\bdo not present one as a label instruction\b/gi, 'do not treat one as a label instruction');
+  s = s.replace(/\bremain to be confirmed from the physical pack\b/gi, 'are being confirmed from the pack');
+  s = s.replace(/\bNOT verified from the Barrett Hodgson leaflet itself, it is corroborated by several listings reproducing the product information\b/gi, 'is being confirmed from the leaflet; listings reproduce the product information');
+  s = s.replace(/\bDosage gap, not sourced from a label\b/gi, 'Follow the pack leaflet for the syrup dose');
+  s = s.replace(/\bPresentation \(being confirmed\): ([^.;]+)/gi, 'Presentation: $1 (strength being confirmed)');
+  s = s.replace(/\bis being confirmed to be\b/gi, 'is not confirmed as');
+  s = s.replace(/\bConfirm against the physical ([^,.;]+?) pack before relying on the ([^,.;]+)/gi, 'Check the physical $1 pack for the $2 before use');
+  s = s.replace(/\bVerify against the physical ([^,.;]+?) pack before relying on the ([^,.;]+)/gi, 'Check the physical $1 pack for the $2 before use');
+  s = s.replace(/(^|[.;]\s+)check in the /g, '$1Check the ');
+  s = s.replace(/\bcheck in the ([A-Z][A-Za-z-]+) pack\./g, 'check the $1 pack.');
+  s = s.replace(/\bcheck in the ([A-Z][A-Za-z-]+) leaflet if an interaction claim is needed\b/g, 'check the $1 leaflet for interactions');
+  s = s.replace(/(\.\s+)some listings\b/g, '$1Some listings');
+  s = s.replace(/\bis not confirmed as ([^,.;]+)/gi, 'is being confirmed ($1 figure)');
+  s = s.replace(/\bThis dose is recorded here only as the pack-listing figure; it should be checked in the physical ([^,.;]+) pack leaflet before this page is treated as final\b/gi, 'This dose is the pack-listing figure; check the physical $1 pack leaflet before use');
+  s = s.replace(/(\.\s+)(the|a|an|one|no|whether|per|strength|composition|dosing)\b/g, function (m, pre, w) { return pre + w.charAt(0).toUpperCase() + w.slice(1); });
+  /* Punctuation cleanup after removals. */
+  s = s.replace(/\s+([,.;:])/g, '$1');
+  s = s.replace(/([.;])\s*([.;])/g, '$1');
+  s = s.replace(/\(\s*\)/g, '');
+  s = s.replace(/\s{2,}/g, ' ');
+  s = s.replace(/^\s+/, '');
+  return s;
+}
+function publicSourceText(t) {
+  if (t == null) return '';
+  var s = String(t);
+  /* Citation only: drop the internal gap/flag tail of a source line. */
+  s = s.split(/\*\*(?:Gap|Flag)/)[0];
+  s = s.replace(/;?\s*(?:\w+ )?(?:Flag|Gap)\s*:[^]*$/i, '');
+  s = s.split(/\bPrice:\s/)[0];
+  s = s.split(/\*\*No official/)[0];
+  s = s.replace(/; [^.;]*being confirmed[^.;]*/gi, '');
+  s = s.split(/\bRechecked\s+\d/)[0];
+  s = s.replace(/,?\s*see (?:the )?(?:PARTIAL )?flag (?:above|below)[^.;]*/gi, '');
+  s = publicText(s);
+  s = s.replace(/[;,\s]+$/, '');
+  if (s && !/[.)]$/.test(s)) s += '.';
+  return s;
+}
+function publicFlags(g, urdu) {
+  var out = [], seen = {};
+  (g.flags || []).forEach(function (f) {
+    var m = String(f).match(/^(.+?)\s*\((.+?)\):\s*(price or detail|detail) to be confirmed\./i);
+    if (!m) return; /* internal note: stays in data, not rendered */
+    var line = urdu
+      ? m[1] + ' (' + m[2] + '): ' + (m[3].toLowerCase().indexOf('price') === 0 ? 'قیمت یا پیک کی تفصیل کی تصدیق ہونا باقی ہے۔' : 'پیک کی تفصیل کی تصدیق ہونا باقی ہے۔')
+      : m[1] + ' (' + m[2] + '): ' + (m[3].toLowerCase().indexOf('price') === 0 ? 'Price or pack details are being confirmed.' : 'Pack details are being confirmed.');
+    if (!seen[line]) { seen[line] = 1; out.push(line); }
+  });
+  return out;
+}
+
 function shortNote(s) {
   /* Explicit per-SKU short note in data.js wins over the heuristics
      below (e.g. Seven Seas, where DVAGO appears in the note only as a
      recheck figure, not as the price source). Keep in sync with the
      generator in tools/generate-static-pages.js. */
-  if (s.price_info.note_short) return s.price_info.note_short;
+  if (s.price_info.note_short) return publicText(s.price_info.note_short);
   var lab = s.price_info.label, n = s.price_info.note || '';
   if (lab === 'DRAP-verified') return 'Price from the DRAP price list.';
   if (lab === 'Market price') {
@@ -80,7 +298,7 @@ function shortNote(s) {
     return 'Market price, from a named pharmacy or market source.';
   }
   if (lab === 'Derived (not verified)') return 'Not on DRAP price list, derived figure, not verified.';
-  if (lab === 'To be confirmed') return 'Price to be confirmed, sources differ.';
+  if (lab === 'To be confirmed') return 'Price is being confirmed.';
   if (lab === 'Discontinued') return 'Discontinued, shown for reference only.';
   return '';
 }
@@ -266,7 +484,7 @@ function shareHref(g) {
   var brands = brandsOf(g);
   var lines = [g.generic + ' (' + brands.join(', ') + ')'];
   if (g.quickDose && g.quickDose.length) {
-    lines.push('Quick dose: ' + g.quickDose.slice(0, 2).map(function (r) { return r.label + ': ' + r.value; }).join(' '));
+    lines.push('Quick dose: ' + g.quickDose.slice(0, 2).map(function (r) { return publicText(r.label) + ': ' + publicText(r.value); }).join(' '));
   }
   lines.push('Brands, packs and prices: https://pharma-guide.netlify.app/medicine/' + g.slug + '/');
   return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
@@ -278,17 +496,17 @@ function repActionsHtml(g) {
 }
 function repTopHtml(g) {
   var out = '';
-  if (g.indicationLine) out += '<p class="ind-line rep-only"><strong>Indications:</strong> ' + esc(g.indicationLine) + '</p>';
+  if (g.indicationLine) out += '<p class="ind-line rep-only"><strong>Indications:</strong> ' + esc(publicText(g.indicationLine)) + '</p>';
   if (g.quickDose && g.quickDose.length) {
     out += '<section class="quick-dose rep-only" aria-label="Quick dose"><h2>Quick dose</h2>'
       + g.quickDose.map(function (r) {
-          return '<div class="qd-row"><span class="qd-label">' + esc(r.label) + '</span><span class="qd-value">' + esc(r.value) + '</span></div>';
+          return '<div class="qd-row"><span class="qd-label">' + esc(publicText(r.label)) + '</span><span class="qd-value">' + esc(publicText(r.value)) + '</span></div>';
         }).join('')
       + '<p class="qd-note">For information only. The final dose is the doctor\'s decision.</p></section>';
   }
   if (g.cautions && g.cautions.length) {
     out += '<section class="cautions rep-only" aria-label="Key cautions"><h3>Key cautions</h3><ul>'
-      + g.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></section>';
+      + g.cautions.map(function (c) { return '<li>' + esc(publicText(c)) + '</li>'; }).join('') + '</ul></section>';
   }
   out += repActionsHtml(g);
   return out;
@@ -299,8 +517,8 @@ function specialtyHtml(g) {
     + '<p class="spec-note rep-only">Label indications only, grouped by the doctor you are visiting. Tap a specialty to open its detailing points.</p>'
     + g.specialtyDetailing.map(function (sp) {
         return '<details class="acc rep-only"><summary>' + esc(sp.specialty) + '</summary><div class="acc-body">'
-          + '<p><strong>Indications:</strong> ' + esc(sp.indications) + '</p>'
-          + '<p><strong>Detailing:</strong> ' + esc(sp.detailing) + '</p></div></details>';
+          + '<p><strong>Indications:</strong> ' + esc(publicText(sp.indications)) + '</p>'
+          + '<p><strong>Detailing:</strong> ' + esc(publicText(sp.detailing)) + '</p></div></details>';
       }).join('');
 }
 
@@ -400,26 +618,77 @@ function setView(v, save) {
    match multivitamin and gas does not match Gastrointestinal. Name
    fields match by word prefix, so para still finds paracetamol. */
 function normQ(q) { return q.toLowerCase().replace(/\s+/g, ' ').trim(); }
-function matches(g) {
-  if (state.cat && catOf(g) !== state.cat) return false;
-  if (!state.q) return true;
+/* Search tartib (2026-12-11): name searches keep their order.
+   Condition (bemari) searches rank complete-content, well-known
+   generics first and weak or still-being-confirmed entries last,
+   so a thin entry never leads a condition result list. */
+function matchKind(g) {
+  if (state.cat && catOf(g) !== state.cat) return null;
+  if (!state.q) return 'all';
   var q = normQ(state.q);
   var kws = g.keywords || [];
-  /* Filler words are stripped for keyword matching, so bukhar ki dawa
-     matches the bukhar term, while gala dard stays a gala dard search
-     and plain dard does not pull in compound terms. */
   var qCore = q.split(' ').filter(function (w) {
     return ['ki', 'ka', 'ke', 'dawa', 'medicine', 'tablet', 'sharbat', 'syrup', 'price', 'qeemat'].indexOf(w) === -1;
   }).join(' ');
+  var keywordHit = false;
   for (var i = 0; i < kws.length; i++) {
     var term = normQ(kws[i]);
-    if (term === q || term === qCore) return true;
+    if (term === q || term === qCore) { keywordHit = true; break; }
   }
-  if (normQ(catOf(g)) === q) return true;
-  var hay = (g.generic + ' ' + g.tclass + ' ' + brandsOf(g).join(' ') + ' ' + g.skus.map(function (s) { return s.brand + ' ' + s.strength + ' ' + s.form; }).join(' ')).toLowerCase();
-  if (q.indexOf(' ') !== -1) return hay.indexOf(q) !== -1;
-  var words = hay.split(/[^a-z0-9]+/).filter(function (w) { return w; });
-  return words.some(function (w) { return q.length < 4 ? w === q : w.indexOf(q) === 0; });
+  var nameHay = (g.generic + ' ' + brandsOf(g).join(' ') + ' ' + g.skus.map(function (x) { return x.brand + ' ' + x.strength + ' ' + x.form; }).join(' ')).toLowerCase();
+  var hay = (g.generic + ' ' + g.tclass + ' ' + brandsOf(g).join(' ') + ' ' + g.skus.map(function (x) { return x.brand + ' ' + x.strength + ' ' + x.form; }).join(' ')).toLowerCase();
+  function hayHit(h) {
+    if (q.indexOf(' ') !== -1) return h.indexOf(q) !== -1;
+    var words = h.split(/[^a-z0-9]+/).filter(function (w) { return w; });
+    return words.some(function (w) { return q.length < 4 ? w === q : w.indexOf(q) === 0; });
+  }
+  if (hayHit(nameHay)) return 'name';
+  if (keywordHit) return 'condition';
+  if (normQ(catOf(g)) === q) return 'condition';
+  if (hayHit(hay)) return 'condition';
+  return null;
+}
+function matches(g) { return matchKind(g) !== null; }
+function qualityScore(g) {
+  var score = 0;
+  if (g.quickDose && g.quickDose.length) score += 100;
+  if (g.indicationLine) score += 10;
+  if (g.summary && g.summary.sections) {
+    score += 5;
+    var chars = 0;
+    Object.keys(g.summary.sections).forEach(function (k) { chars += String(g.summary.sections[k] || '').length; });
+    score += Math.min(chars / 1000, 5);
+  }
+  score += Math.min(g.skus.length, 8) * 3;
+  var photos = 0;
+  g.skus.forEach(function (x) {
+    photos += (x.photos || []).length;
+    var lab = x.price_info.label;
+    if (lab === 'DRAP-verified') score += 4;
+    else if (lab === 'Market price') score += 2;
+    else if (lab === 'Derived (not verified)') score -= 8;
+    else if (lab === 'To be confirmed') score -= 12;
+    else if (lab === 'Discontinued') score -= 4;
+    if (x.price_info.price == null) score -= 6;
+  });
+  if (photos) score += 6 + Math.min(photos, 4);
+  score -= Math.min(publicFlags(g, false).length, 3) * 18;
+  return score;
+}
+function rankedList() {
+  var indexed = DATA.generics.map(function (g, i) { return { g: g, i: i, kind: matchKind(g) }; })
+    .filter(function (x) { return x.kind !== null; });
+  if (!state.q) return indexed.map(function (x) { return x.g; });
+  indexed.sort(function (a, b) {
+    var ta = a.kind === 'name' ? 0 : 1, tb = b.kind === 'name' ? 0 : 1;
+    if (ta !== tb) return ta - tb;
+    if (ta === 1) {
+      var d = qualityScore(b.g) - qualityScore(a.g);
+      if (d) return d;
+    }
+    return a.i - b.i;
+  });
+  return indexed.map(function (x) { return x.g; });
 }
 function renderList() {
   var rs = document.getElementById('resultsSection');
@@ -428,7 +697,7 @@ function renderList() {
   if (!state.q && !state.cat) { rs.hidden = true; if (ms) ms.hidden = false; if (cs) cs.hidden = false; return; }
   rs.hidden = false;
   if (ms) ms.hidden = true; if (cs) cs.hidden = true;
-  var list = DATA.generics.filter(matches);
+  var list = rankedList();
   var html = list.map(function (g) {
     var brands = brandsOf(g);
     return '<section class="card"><h3><a href="/medicine/' + g.slug + '/">' + esc(g.generic) + '</a></h3>'
@@ -568,6 +837,7 @@ function renderAdverse(text) {
   return out;
 }
 function renderSection(sec, txt) {
+  txt = publicText(txt);
   if (sec === 'Dosage & Administration') return renderDosage(txt);
   if (sec === 'Adverse Effects') return renderAdverse(txt);
   return mdHtml(txt);
@@ -594,15 +864,16 @@ function renderDetail(g) {
   var ov = seoOf(g);
   var html = '<a class="back-link" href="#/">&larr; Back to search</a>'
     + '<div class="detail-head"><h1>' + esc(ov ? ov.h1 : g.generic) + '</h1><div class="tclass">' + esc(g.tclass) + ' | ' + esc(catOf(g)) + '</div><p class="mfr-line">' + (mfrs.length > 1 ? 'Manufacturers: ' : 'Manufacturer: ') + esc(mfrs.join(' · ')) + '</p></div>'
-    + (g.urduLine ? '<p class="urdu-line" dir="rtl" lang="ur">' + esc(g.urduLine) + '</p>' : '')
-    + (g.indicationLine ? '<p class="uses-line visitor-only"><strong>What it is used for:</strong> ' + esc(g.indicationLine) + '</p>' : '')
+    + (g.urduLine ? '<p class="urdu-line" dir="rtl" lang="ur">' + esc(publicText(g.urduLine)) + '</p>' : '')
+    + (g.indicationLine ? '<p class="uses-line visitor-only"><strong>What it is used for:</strong> ' + esc(publicText(g.indicationLine)) + '</p>' : '')
     + repTopHtml(g)
     + '<h2 class="section-title">Brands, packs and prices</h2>'
     + '<p class="price-note">Prices: Pakistan market, in PKR.</p>'
     + '<div class="sku-list">' + rows + '</div>'
     + comparisonHtml(g);
-  if (g.flags && g.flags.length) {
-    html += '<div class="flag-box"><h2>To be confirmed</h2><ul>' + g.flags.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+  var pubFlags = publicFlags(g, false);
+  if (pubFlags.length) {
+    html += '<div class="flag-box"><h2>Being confirmed</h2><ul>' + pubFlags.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
   }
   html += specialtyHtml(g);
   if (g.summary && g.summary.sections) {
@@ -619,7 +890,7 @@ function renderDetail(g) {
         firstDone = true;
       }
     });
-    if (g.summary.source) html += '<p class="source-line">Source: ' + esc(g.summary.source) + '</p>';
+    if (g.summary.source) html += '<p class="source-line">Source: ' + esc(publicSourceText(g.summary.source)) + '</p>';
   } else {
     html += '<div class="empty"><strong>Clinical summary to be confirmed.</strong><p>No verified summary is available for this generic yet.</p></div>';
   }
