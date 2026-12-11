@@ -66,6 +66,11 @@ function badge(label) {
   return '<span class="badge ' + cls + '">' + esc(label) + '</span>';
 }
 function shortNote(s) {
+  /* Explicit per-SKU short note in data.js wins over the heuristics
+     below (e.g. Seven Seas, where DVAGO appears in the note only as a
+     recheck figure, not as the price source). Keep in sync with the
+     generator in tools/generate-static-pages.js. */
+  if (s.price_info.note_short) return s.price_info.note_short;
   var lab = s.price_info.label, n = s.price_info.note || '';
   if (lab === 'DRAP-verified') return 'Price from the DRAP price list.';
   if (lab === 'Market price') {
@@ -107,6 +112,198 @@ function urduKeyOf(sections) {
   return null;
 }
 
+/* Combined update (2026-12-11): two views, per-unit price, cheapest
+   badge, price comparison table, quick dose, cautions, specialty
+   detailing, WhatsApp share and pin. Approved Azithromycin sample
+   design. Content fields in data.js: quickDose, indicationLine,
+   urduLine, cautions, specialtyDetailing. Pages without content keep
+   the clean visitor layout plus the comparison table, no empty boxes.
+   Keep per-unit logic in sync with deploy/app.js. */
+function formFamily(form) {
+  var f = String(form || '').toLowerCase();
+  if (/eye drops|ophthalmic/.test(f) && !/ointment/.test(f)) return 'Eye drops';
+  if (/eye ointment|lubricating eye/.test(f)) return 'Eye ointment';
+  if (/ear drops/.test(f)) return 'Ear drops';
+  if (/vaginal tablet/.test(f)) return 'Vaginal tablet';
+  if (/tablet/.test(f)) return 'Tablet';
+  if (/capsule|softgel/.test(f)) return 'Capsule';
+  if (/sachet/.test(f)) return 'Sachet';
+  if (/suspension/.test(f)) return 'Suspension';
+  if (/syrup/.test(f)) return 'Syrup';
+  if (/infusion/.test(f)) return 'Infusion';
+  if (/injection|lyophilis/.test(f)) return 'Injection';
+  if (/cream/.test(f)) return 'Cream';
+  if (/ointment/.test(f)) return 'Ointment';
+  if (/gel|jelly/.test(f)) return 'Gel';
+  if (/drops/.test(f)) return 'Drops';
+  if (/solution|liquid/.test(f)) return 'Solution';
+  return String(form || 'Pack');
+}
+function strengthKey(s) {
+  return String(s.strength || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+}
+function groupKey(s) { return strengthKey(s) + '|' + formFamily(s.form).toLowerCase(); }
+function groupLabel(s) {
+  var st = String(s.strength || '').replace(/\s*\(chewable\)/i, '').trim();
+  return (st ? st + ' ' : '') + formFamily(s.form);
+}
+/* Pack units for per-unit price. Returns {units, noun, show} or null
+   when the pack size is not stated clearly enough to divide. */
+function packUnits(s) {
+  var pack = String(s.pack || '').trim();
+  var form = String(s.form || '').toLowerCase();
+  if (!pack) return null;
+  var fam = formFamily(s.form);
+  var noun = fam === 'Tablet' || fam === 'Vaginal tablet' ? 'tablet'
+    : fam === 'Capsule' ? 'capsule'
+    : fam === 'Sachet' ? 'sachet'
+    : /amp/.test(pack.toLowerCase() + ' ' + form) ? 'ampoule'
+    : /vial/.test(pack.toLowerCase()) ? 'vial'
+    : fam === 'Injection' || fam === 'Infusion' ? 'injection'
+    : 'unit';
+  var m;
+  /* 5's (5 amp x 5ml), 6's (4ml amp), 25s (25 ampoules): leading count */
+  m = pack.match(/^(\d+)\s*(?:'s|s)?\s*\(/i);
+  if (m) return { units: Number(m[1]), noun: noun, show: Number(m[1]) > 1 };
+  /* 3x10's, 2x7's, 1x10's, 10X10, 3x10: strips of tablets/capsules.
+     Only when no ml/gm follows, so 5 x 2ml stays an ampoule count. */
+  m = pack.match(/^(\d+)\s*x\s*(\d+)\s*(?:'s|s)?$/i);
+  if (m) return { units: Number(m[1]) * Number(m[2]), noun: noun, show: true };
+  /* 5 x 2ml, 5x4ml, 5 x 3ml: ampoules of a stated volume */
+  m = pack.match(/^(\d+)\s*x\s*[\d.]+\s*ml$/i);
+  if (m) return { units: Number(m[1]), noun: 'ampoule', show: Number(m[1]) > 1 };
+  /* 1 (5x2ml): count inside the bracket */
+  m = pack.match(/\((\d+)\s*x\s*[\d.]+\s*ml\)/i);
+  if (m) return { units: Number(m[1]), noun: 'ampoule', show: Number(m[1]) > 1 };
+  /* Liquids and topicals by volume or weight */
+  m = pack.match(/^(\d+(?:\.\d+)?)\s*ml$/i);
+  if (m) return { units: Number(m[1]), noun: 'ml', show: true };
+  m = pack.match(/^(\d+(?:\.\d+)?)\s*(?:gm|g)(?:\s+tube)?$/i);
+  if (m) return { units: Number(m[1]), noun: 'gram', show: true };
+  m = pack.match(/^(\d+(?:\.\d+)?)\s*(?:gm|g)\s*\(/i);
+  if (m) return { units: Number(m[1]), noun: 'gram', show: true };
+  /* Plain counts: 10's, 10s, 1's, 1, 1 vial, 2ml vial (single vial) */
+  m = pack.match(/^(\d+)\s*(?:'s|s)?(?:\s+vial)?$/i);
+  if (m) return { units: Number(m[1]), noun: noun, show: Number(m[1]) > 1 };
+  m = pack.match(/^(\d+)\s+vial\b/i);
+  if (m) return { units: Number(m[1]), noun: 'vial', show: Number(m[1]) > 1 };
+  m = pack.match(/^[\d.]+\s*ml\s+vial$/i);
+  if (m) return { units: 1, noun: 'vial', show: false };
+  if (/^1\s+bottle$/i.test(pack)) return { units: 1, noun: 'bottle', show: false };
+  return null;
+}
+function perUnit(s) {
+  if (s.price_info.price == null || s.price_info.label === 'Discontinued') return null;
+  var pu = packUnits(s);
+  if (!pu || !pu.units) return null;
+  return { value: s.price_info.price / pu.units, noun: pu.noun, show: pu.show };
+}
+function perUnitText(s, withBreak) {
+  var pu = perUnit(s);
+  if (!pu || !pu.show) return '';
+  return 'Rs ' + pu.value.toFixed(2) + (withBreak ? '<br>' : ' ') + 'per ' + pu.noun;
+}
+/* Cheapest within each strength + form group, by per-unit price.
+   Badge only when at least two SKUs in the group are comparable. */
+function cheapestSet(g) {
+  var groups = {};
+  g.skus.forEach(function (s, i) {
+    /* Cheapest is a claim: only DRAP-verified or market prices compete.
+       Derived and to-be-confirmed figures never carry the badge. */
+    if (s.price_info.label !== 'DRAP-verified' && s.price_info.label !== 'Market price') return;
+    var pu = perUnit(s);
+    if (!pu) return;
+    var k = groupKey(s);
+    (groups[k] = groups[k] || []).push({ i: i, v: pu.value });
+  });
+  var out = {};
+  Object.keys(groups).forEach(function (k) {
+    var arr = groups[k];
+    if (arr.length < 2) return;
+    var best = arr.slice().sort(function (a, b) { return a.v - b.v; })[0];
+    out[best.i] = true;
+  });
+  return out;
+}
+function cheapestBadge(i, set) {
+  return set[i] ? ' <span class="badge badge-cheapest">Cheapest</span>' : '';
+}
+function comparisonHtml(g) {
+  var set = cheapestSet(g);
+  var order = [], byGroup = {};
+  g.skus.forEach(function (s, i) {
+    var k = groupKey(s);
+    if (!byGroup[k]) { byGroup[k] = []; order.push(k); }
+    byGroup[k].push(i);
+  });
+  var rows = '';
+  order.forEach(function (k) {
+    var idx = byGroup[k].slice().sort(function (a, b) {
+      var pa = perUnit(g.skus[a]), pb = perUnit(g.skus[b]);
+      if (pa && pb) return pa.value - pb.value;
+      if (pa) return -1;
+      if (pb) return 1;
+      return (g.skus[a].price_info.price || 0) - (g.skus[b].price_info.price || 0);
+    });
+    rows += '<tr class="grp"><td colspan="4">' + esc(groupLabel(g.skus[idx[0]])) + '</td></tr>';
+    idx.forEach(function (i) {
+      var s = g.skus[i];
+      var per = perUnitText(s, true);
+      rows += '<tr><td><span class="cmp-brand">' + esc(s.brand) + ' ' + esc(s.strength) + '</span>' + cheapestBadge(i, set)
+        + '<span class="cmp-mfr">' + esc(mfrOf(s)) + '</span></td>'
+        + '<td>' + esc(s.pack || '') + '</td>'
+        + '<td class="num">' + fmt(s.price_info.price) + '</td>'
+        + '<td class="num">' + (per || '') + '</td></tr>';
+    });
+  });
+  return '<div class="cmp-wrap rep-only"><table class="cmp">'
+    + '<colgroup><col class="c-brand"><col class="c-pack"><col class="c-price"><col class="c-per"></colgroup>'
+    + '<thead><tr><th>Brand</th><th>Pack</th><th class="num">Pack price</th><th class="num">Per unit</th></tr></thead><tbody>'
+    + rows + '</tbody></table></div>'
+    + '<p class="spec-note rep-only">Prices: Pakistan market, in PKR. Cheapest is marked within each strength and form group, by per-unit price.</p>';
+}
+function shareHref(g) {
+  var brands = brandsOf(g);
+  var lines = [g.generic + ' (' + brands.join(', ') + ')'];
+  if (g.quickDose && g.quickDose.length) {
+    lines.push('Quick dose: ' + g.quickDose.slice(0, 2).map(function (r) { return r.label + ': ' + r.value; }).join(' '));
+  }
+  lines.push('Brands, packs and prices: https://pharma-guide.netlify.app/medicine/' + g.slug + '/');
+  return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+}
+function repActionsHtml(g) {
+  return '<div class="rep-actions rep-only">'
+    + '<a class="btn-share" href="' + esc(shareHref(g)) + '" target="_blank" rel="noopener">Share on WhatsApp</a>'
+    + '<button type="button" class="btn-pin" data-pin="' + esc(g.slug) + '" aria-pressed="false">Pin this medicine</button></div>';
+}
+function repTopHtml(g) {
+  var out = '';
+  if (g.indicationLine) out += '<p class="ind-line rep-only"><strong>Indications:</strong> ' + esc(g.indicationLine) + '</p>';
+  if (g.quickDose && g.quickDose.length) {
+    out += '<section class="quick-dose rep-only" aria-label="Quick dose"><h2>Quick dose</h2>'
+      + g.quickDose.map(function (r) {
+          return '<div class="qd-row"><span class="qd-label">' + esc(r.label) + '</span><span class="qd-value">' + esc(r.value) + '</span></div>';
+        }).join('')
+      + '<p class="qd-note">For information only. The final dose is the doctor\'s decision.</p></section>';
+  }
+  if (g.cautions && g.cautions.length) {
+    out += '<section class="cautions rep-only" aria-label="Key cautions"><h3>Key cautions</h3><ul>'
+      + g.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></section>';
+  }
+  out += repActionsHtml(g);
+  return out;
+}
+function specialtyHtml(g) {
+  if (!g.specialtyDetailing || !g.specialtyDetailing.length) return '';
+  return '<h2 class="section-title rep-only">Detailing by specialty</h2>'
+    + '<p class="spec-note rep-only">Label indications only, grouped by the doctor you are visiting. Tap a specialty to open its detailing points.</p>'
+    + g.specialtyDetailing.map(function (sp) {
+        return '<details class="acc rep-only"><summary>' + esc(sp.specialty) + '</summary><div class="acc-body">'
+          + '<p><strong>Indications:</strong> ' + esc(sp.indications) + '</p>'
+          + '<p><strong>Detailing:</strong> ' + esc(sp.detailing) + '</p></div></details>';
+      }).join('');
+}
+
 /* Therapeutic categories + most searched */
 function catCounts() {
   var c = {};
@@ -140,6 +337,26 @@ function selectCategory(cat) {
   });
 })();
 
+/* Combined update: pharma worker view toggle, remembered on device. */
+function setView(v, save) {
+  document.body.setAttribute('data-view', v);
+  var t = document.getElementById('viewToggle');
+  if (t) t.checked = (v === 'rep');
+  if (save) { try { localStorage.setItem('pg-view', v); } catch (e) {} }
+}
+(function viewToggle() {
+  var params = new URLSearchParams(location.search);
+  var initial = params.get('view');
+  if (initial !== 'rep' && initial !== 'visitor') {
+    try { initial = localStorage.getItem('pg-view'); } catch (e) { initial = null; }
+  }
+  setView(initial === 'rep' ? 'rep' : 'visitor', false);
+  var toggle = document.getElementById('viewToggle');
+  if (toggle) toggle.addEventListener('change', function () {
+    setView(toggle.checked ? 'rep' : 'visitor', true);
+  });
+})();
+
 /* Greeting: the visitor enters their name once; it is kept only in this
    browser (localStorage) so later visits can greet them by name. */
 (function greeting() {
@@ -147,10 +364,12 @@ function selectCategory(cat) {
   var greet = document.getElementById('greetText'), promptBox = document.getElementById('namePrompt'),
       input = document.getElementById('nameInput'), changeBtn = document.getElementById('changeNameBtn');
   function stored() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function viewStored() { try { return localStorage.getItem('pg-view') || ''; } catch (e) { return ''; } }
   function show() {
     var n = stored();
-    if (n) { greet.textContent = 'Hello, ' + n; promptBox.hidden = true; changeBtn.hidden = false; }
-    else { greet.textContent = 'Hello'; changeBtn.hidden = true; promptBox.hidden = false; }
+    if (n) { greet.textContent = 'Hello, ' + n; changeBtn.hidden = false; }
+    else { greet.textContent = 'Hello'; changeBtn.hidden = true; }
+    promptBox.hidden = !!(n && viewStored());
   }
   function save() {
     var v = input.value.trim();
@@ -158,6 +377,15 @@ function selectCategory(cat) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     show();
   }
+  function answerView(v) {
+    var val = input.value.trim();
+    if (val) { try { localStorage.setItem(KEY, val); } catch (e) {} }
+    setView(v, true);
+    show();
+  }
+  var fvRep = document.getElementById('fvRep'), fvVisitor = document.getElementById('fvVisitor');
+  if (fvRep) fvRep.addEventListener('click', function () { answerView('rep'); });
+  if (fvVisitor) fvVisitor.addEventListener('click', function () { answerView('visitor'); });
   document.getElementById('nameSave').addEventListener('click', save);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save(); } });
   changeBtn.addEventListener('click', function () { input.value = stored(); promptBox.hidden = false; changeBtn.hidden = true; input.focus(); });
@@ -165,12 +393,33 @@ function selectCategory(cat) {
 })();
 
 /* Search */
+/* Bemari search (Phase 6, 2026-12-11): each generic carries curated
+   condition keywords in English, Roman Urdu and Urdu script
+   (g.keywords in data.js, traceable to Indications/tclass/category).
+   Keyword terms match as whole words or phrases, so ulti does not
+   match multivitamin and gas does not match Gastrointestinal. Name
+   fields match by word prefix, so para still finds paracetamol. */
+function normQ(q) { return q.toLowerCase().replace(/\s+/g, ' ').trim(); }
 function matches(g) {
   if (state.cat && catOf(g) !== state.cat) return false;
   if (!state.q) return true;
-  var q = state.q.toLowerCase();
-  var hay = (g.generic + ' ' + g.tclass + ' ' + catOf(g) + ' ' + brandsOf(g).join(' ') + ' ' + g.skus.map(function (s) { return s.brand + ' ' + s.strength + ' ' + s.form; }).join(' ')).toLowerCase();
-  return q.split(/\s+/).every(function (tok) { return hay.indexOf(tok) !== -1; });
+  var q = normQ(state.q);
+  var kws = g.keywords || [];
+  /* Filler words are stripped for keyword matching, so bukhar ki dawa
+     matches the bukhar term, while gala dard stays a gala dard search
+     and plain dard does not pull in compound terms. */
+  var qCore = q.split(' ').filter(function (w) {
+    return ['ki', 'ka', 'ke', 'dawa', 'medicine', 'tablet', 'sharbat', 'syrup', 'price', 'qeemat'].indexOf(w) === -1;
+  }).join(' ');
+  for (var i = 0; i < kws.length; i++) {
+    var term = normQ(kws[i]);
+    if (term === q || term === qCore) return true;
+  }
+  if (normQ(catOf(g)) === q) return true;
+  var hay = (g.generic + ' ' + g.tclass + ' ' + brandsOf(g).join(' ') + ' ' + g.skus.map(function (s) { return s.brand + ' ' + s.strength + ' ' + s.form; }).join(' ')).toLowerCase();
+  if (q.indexOf(' ') !== -1) return hay.indexOf(q) !== -1;
+  var words = hay.split(/[^a-z0-9]+/).filter(function (w) { return w; });
+  return words.some(function (w) { return q.length < 4 ? w === q : w.indexOf(q) === 0; });
 }
 function renderList() {
   var rs = document.getElementById('resultsSection');
@@ -190,7 +439,11 @@ function renderList() {
   }).join('');
   document.getElementById('cards').innerHTML = html;
   document.getElementById('emptyBox').hidden = list.length > 0;
-  document.getElementById('resultCount').textContent = list.length + ' result' + (list.length === 1 ? '' : 's') + (state.cat ? (' in ' + state.cat) : '') + (state.q ? (' for \u201C' + state.q + '\u201D') : '');
+  var countText = list.length + ' result' + (list.length === 1 ? '' : 's') + (state.cat ? (' in ' + state.cat) : '') + (state.q ? (' for \u201C' + state.q + '\u201D') : '');
+  if (/^(hamal|pregnancy|pregnant|\u062d\u0645\u0644)$/.test(normQ(state.q))) {
+    countText += '. Listing here does not mean a medicine is safe in pregnancy. Ask your doctor.';
+  }
+  document.getElementById('resultCount').textContent = countText;
   document.getElementById('listTitle').textContent = state.cat ? state.cat : 'Search results';
 }
 
@@ -323,6 +576,7 @@ function renderSection(sec, txt) {
 /* Detail view */
 function renderDetail(g) {
   var brands = brandsOf(g);
+  var cheapSet = cheapestSet(g);
   var rows = g.skus.map(function (s, si) {
     var ph = photosOf(s);
     var photoHtml = ph.length
@@ -331,7 +585,8 @@ function renderDetail(g) {
     return '<div class="sku-row">' + photoHtml
       + '<div class="sku-main"><div class="sku-top"><span class="sku-brand">' + esc(s.brand) + ' ' + esc(s.strength) + '</span>'
       + '<span class="sku-meta">' + esc(s.form) + ' &middot; ' + esc(s.pack) + '</span>'
-      + '<span class="sku-price">' + fmt(s.price_info.price) + ' ' + badge(s.price_info.label) + '</span></div>'
+      + '<span class="sku-price">' + fmt(s.price_info.price) + ' ' + badge(s.price_info.label) + cheapestBadge(si, cheapSet)
+      + (perUnitText(s, false) ? '<span class="per-unit">' + perUnitText(s, false) + '</span>' : '') + '</span></div>'
       + '<div class="sku-mfr">' + esc(mfrOf(s)) + '</div>'
       + '<span class="sku-note">' + esc(shortNote(s)) + '</span></div></div>';
   }).join('');
@@ -339,12 +594,17 @@ function renderDetail(g) {
   var ov = seoOf(g);
   var html = '<a class="back-link" href="#/">&larr; Back to search</a>'
     + '<div class="detail-head"><h1>' + esc(ov ? ov.h1 : g.generic) + '</h1><div class="tclass">' + esc(g.tclass) + ' | ' + esc(catOf(g)) + '</div><p class="mfr-line">' + (mfrs.length > 1 ? 'Manufacturers: ' : 'Manufacturer: ') + esc(mfrs.join(' · ')) + '</p></div>'
+    + (g.urduLine ? '<p class="urdu-line" dir="rtl" lang="ur">' + esc(g.urduLine) + '</p>' : '')
+    + (g.indicationLine ? '<p class="uses-line visitor-only"><strong>What it is used for:</strong> ' + esc(g.indicationLine) + '</p>' : '')
+    + repTopHtml(g)
     + '<h2 class="section-title">Brands, packs and prices</h2>'
     + '<p class="price-note">Prices: Pakistan market, in PKR.</p>'
-    + '<div class="sku-list">' + rows + '</div>';
+    + '<div class="sku-list">' + rows + '</div>'
+    + comparisonHtml(g);
   if (g.flags && g.flags.length) {
     html += '<div class="flag-box"><h2>To be confirmed</h2><ul>' + g.flags.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
   }
+  html += specialtyHtml(g);
   if (g.summary && g.summary.sections) {
     html += '<h2 class="section-title">Clinical summary</h2>';
     var firstDone = false;
@@ -367,6 +627,22 @@ function renderDetail(g) {
   var dv = document.getElementById('detailView');
   dv.innerHTML = html;
   dv.hidden = false;
+  dv.querySelectorAll('[data-pin]').forEach(function (pin) {
+    var slug = pin.getAttribute('data-pin');
+    function pins() { try { return JSON.parse(localStorage.getItem('pg-pins') || '[]'); } catch (e) { return []; } }
+    function paint() {
+      var on = pins().indexOf(slug) !== -1;
+      pin.setAttribute('aria-pressed', on ? 'true' : 'false');
+      pin.textContent = on ? 'Pinned' : 'Pin this medicine';
+    }
+    paint();
+    pin.addEventListener('click', function () {
+      var list = pins(), i = list.indexOf(slug);
+      if (i === -1) list.push(slug); else list.splice(i, 1);
+      try { localStorage.setItem('pg-pins', JSON.stringify(list)); } catch (e) {}
+      paint();
+    });
+  });
   dv.querySelectorAll('[data-photo]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var s = g.skus[Number(btn.getAttribute('data-photo'))];
