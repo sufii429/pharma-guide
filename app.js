@@ -575,41 +575,6 @@ function setView(v, save) {
   });
 })();
 
-/* Greeting: the visitor enters their name once; it is kept only in this
-   browser (localStorage) so later visits can greet them by name. */
-(function greeting() {
-  var KEY = 'pharmaGuideName';
-  var greet = document.getElementById('greetText'), promptBox = document.getElementById('namePrompt'),
-      input = document.getElementById('nameInput'), changeBtn = document.getElementById('changeNameBtn');
-  function stored() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
-  function viewStored() { try { return localStorage.getItem('pg-view') || ''; } catch (e) { return ''; } }
-  function show() {
-    var n = stored();
-    if (n) { greet.textContent = 'Hello, ' + n; changeBtn.hidden = false; }
-    else { greet.textContent = 'Hello'; changeBtn.hidden = true; }
-    promptBox.hidden = !!(n && viewStored());
-  }
-  function save() {
-    var v = input.value.trim();
-    if (!v) { input.focus(); return; }
-    try { localStorage.setItem(KEY, v); } catch (e) {}
-    show();
-  }
-  function answerView(v) {
-    var val = input.value.trim();
-    if (val) { try { localStorage.setItem(KEY, val); } catch (e) {} }
-    setView(v, true);
-    show();
-  }
-  var fvRep = document.getElementById('fvRep'), fvVisitor = document.getElementById('fvVisitor');
-  if (fvRep) fvRep.addEventListener('click', function () { answerView('rep'); });
-  if (fvVisitor) fvVisitor.addEventListener('click', function () { answerView('visitor'); });
-  document.getElementById('nameSave').addEventListener('click', save);
-  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save(); } });
-  changeBtn.addEventListener('click', function () { input.value = stored(); promptBox.hidden = false; changeBtn.hidden = true; input.focus(); });
-  show();
-})();
-
 /* Search */
 /* Bemari search (Phase 6, 2026-12-11): each generic carries curated
    condition keywords in English, Roman Urdu and Urdu script

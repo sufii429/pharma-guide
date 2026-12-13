@@ -73,14 +73,7 @@ main{max-width:1040px;margin:0 auto;padding:0 20px 48px}
 
 /* Hero, search-first home */
 .hero{max-width:760px;margin:0 auto;text-align:center;padding:44px 0 4px}
-.greet-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.greeting{font-size:20px;font-weight:600;margin:0}
-.text-btn{background:none;border:none;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;padding:6px 4px;text-decoration:underline;min-height:0}
 .hero-mark{display:block;margin:0 auto}
-.name-prompt{max-width:420px;margin:0;text-align:left}
-.name-prompt label{font-weight:600;font-size:15px;display:block;margin-bottom:10px}
-.name-row{display:flex;gap:10px;flex-wrap:wrap}
-.name-row input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid #757575;border-radius:4px;background:var(--surface);color:var(--ink);font-family:'Inter',sans-serif}
 .hero-title{font-size:42px;font-weight:800;margin:18px 0 6px;letter-spacing:-.5px}
 .hero-tag{color:var(--muted);font-size:17px;margin:0 auto 26px;max-width:560px}
 .hero-search{display:flex;gap:10px;flex-wrap:wrap}
@@ -256,15 +249,6 @@ table.cmp th.num{text-align:right}
 .cmp-brand{font-weight:700}
 .cmp-mfr{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
 .spec-note{font-size:13.5px;color:var(--muted);margin:6px 0 0;max-width:760px}
-.first-visit{border:1px solid var(--line);border-radius:8px;background:var(--soft2);padding:16px 18px;margin:18px 0 4px;max-width:520px}
-.first-visit h2{margin:0 0 8px;font-size:17px;color:var(--blue-dark)}
-.first-visit label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-.first-visit input[type="text"]{width:100%;padding:9px 10px;border:1px solid var(--line-dark);border-radius:6px;font:inherit;background:var(--surface);color:var(--ink)}
-.fv-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.fv-row button{font-weight:600;font-size:14.5px;border-radius:6px;padding:9px 16px;cursor:pointer}
-.fv-rep{background:var(--blue);color:#fff;border:1px solid var(--blue)}
-.fv-visitor{background:var(--surface);color:var(--blue-dark);border:1px solid var(--line-dark)}
-.view-question{font-weight:600;font-size:15px;margin:16px 0 0}
 [dir="rtl"] .view-bar{justify-content:flex-start}
 [dir="rtl"] .rep-only{direction:ltr;text-align:left}
 </style>
@@ -280,7 +264,6 @@ table.cmp th.num{text-align:right}
 .ur-body p:last-child{margin-bottom:0}
 [dir="rtl"] .hero-title,[dir="rtl"] .hero-tag{text-align:right}
 [dir="rtl"] .hero-search{direction:rtl}
-[dir="rtl"] .greeting{font-family:'Noto Nastaliq Urdu',serif}
 </style>
 </head>
 <body data-view="visitor">
@@ -312,8 +295,9 @@ table.cmp th.num{text-align:right}
     <p>Prices: Pakistan market prices, in PKR, DRAP-verified where labelled; others are market prices or derived figures, so verify before use. General information only, not medical advice.</p>
     <p>Price and summary data compiled 5 Dec 2026 from distributor price data, the DRAP PharmaPrice Index and official product labels named on each page.</p>
     <p><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a></p>
+    <p><a href="https://silsilk.com">A SilSilk project</a></p>
   </div>
 </footer>
-<script>(function () {var params = new URLSearchParams(location.search);function setView(v, save) { document.body.setAttribute("data-view", v); var t = document.getElementById("viewToggle"); if (t) t.checked = (v === "rep"); if (save) { try { localStorage.setItem("pg-view", v); } catch (e) {} } }var initial = params.get("view");if (initial !== "rep" && initial !== "visitor") { try { initial = localStorage.getItem("pg-view"); } catch (e) { initial = null; } }setView(initial === "rep" ? "rep" : "visitor", false);var toggle = document.getElementById("viewToggle");if (toggle) toggle.addEventListener("change", function () { setView(toggle.checked ? "rep" : "visitor", true); });var fv = document.getElementById("firstVisit");var stored = null; try { stored = localStorage.getItem("pg-view"); } catch (e) {}if (fv && !stored && !params.get("view")) fv.hidden = false;function answer(v) { var nameEl = document.getElementById("fvName"); var name = nameEl ? nameEl.value.trim() : ""; try { if (name) localStorage.setItem("pharmaGuideName", name); } catch (e) {} setView(v, true); if (fv) fv.hidden = true; }var br = document.getElementById("fvRep"), bv = document.getElementById("fvVisitor");if (br) br.addEventListener("click", function () { answer("rep"); });if (bv) bv.addEventListener("click", function () { answer("visitor"); });function pins() { try { return JSON.parse(localStorage.getItem("pg-pins") || "[]"); } catch (e) { return []; } }document.querySelectorAll("[data-pin]").forEach(function (pin) { var slug = pin.getAttribute("data-pin"); function paint() { var on = pins().indexOf(slug) !== -1; pin.setAttribute("aria-pressed", on ? "true" : "false"); pin.textContent = on ? "Pinned" : "Pin this medicine"; } paint(); pin.addEventListener("click", function () { var list = pins(), i = list.indexOf(slug); if (i === -1) list.push(slug); else list.splice(i, 1); try { localStorage.setItem("pg-pins", JSON.stringify(list)); } catch (e) {} paint(); }); });})();</script>
+<script>(function () {var params = new URLSearchParams(location.search);function setView(v, save) { document.body.setAttribute("data-view", v); var t = document.getElementById("viewToggle"); if (t) t.checked = (v === "rep"); if (save) { try { localStorage.setItem("pg-view", v); } catch (e) {} } }var initial = params.get("view");if (initial !== "rep" && initial !== "visitor") { try { initial = localStorage.getItem("pg-view"); } catch (e) { initial = null; } }setView(initial === "rep" ? "rep" : "visitor", false);var toggle = document.getElementById("viewToggle");if (toggle) toggle.addEventListener("change", function () { setView(toggle.checked ? "rep" : "visitor", true); });function pins() { try { return JSON.parse(localStorage.getItem("pg-pins") || "[]"); } catch (e) { return []; } }document.querySelectorAll("[data-pin]").forEach(function (pin) { var slug = pin.getAttribute("data-pin"); function paint() { var on = pins().indexOf(slug) !== -1; pin.setAttribute("aria-pressed", on ? "true" : "false"); pin.textContent = on ? "Pinned" : "Pin this medicine"; } paint(); pin.addEventListener("click", function () { var list = pins(), i = list.indexOf(slug); if (i === -1) list.push(slug); else list.splice(i, 1); try { localStorage.setItem("pg-pins", JSON.stringify(list)); } catch (e) {} paint(); }); });})();</script>
 </body>
 </html>

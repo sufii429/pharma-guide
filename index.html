@@ -73,14 +73,7 @@ main{max-width:1040px;margin:0 auto;padding:0 20px 48px}
 
 /* Hero, search-first home */
 .hero{max-width:760px;margin:0 auto;text-align:center;padding:44px 0 4px}
-.greet-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.greeting{font-size:20px;font-weight:600;margin:0}
-.text-btn{background:none;border:none;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;padding:6px 4px;text-decoration:underline;min-height:0}
 .hero-mark{display:block;margin:0 auto}
-.name-prompt{max-width:420px;margin:0;text-align:left}
-.name-prompt label{font-weight:600;font-size:15px;display:block;margin-bottom:10px}
-.name-row{display:flex;gap:10px;flex-wrap:wrap}
-.name-row input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid #757575;border-radius:4px;background:var(--surface);color:var(--ink);font-family:'Inter',sans-serif}
 .hero-title{font-size:42px;font-weight:800;margin:18px 0 6px;letter-spacing:-.5px}
 .hero-tag{color:var(--muted);font-size:17px;margin:0 auto 26px;max-width:560px}
 .hero-search{display:flex;gap:10px;flex-wrap:wrap}
@@ -258,15 +251,6 @@ table.cmp th.num{text-align:right}
 .cmp-brand{font-weight:700}
 .cmp-mfr{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
 .spec-note{font-size:13.5px;color:var(--muted);margin:6px 0 0;max-width:760px}
-.first-visit{border:1px solid var(--line);border-radius:8px;background:var(--soft2);padding:16px 18px;margin:18px 0 4px;max-width:520px}
-.first-visit h2{margin:0 0 8px;font-size:17px;color:var(--blue-dark)}
-.first-visit label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-.first-visit input[type="text"]{width:100%;padding:9px 10px;border:1px solid var(--line-dark);border-radius:6px;font:inherit;background:var(--surface);color:var(--ink)}
-.fv-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.fv-row button{font-weight:600;font-size:14.5px;border-radius:6px;padding:9px 16px;cursor:pointer}
-.fv-rep{background:var(--blue);color:#fff;border:1px solid var(--blue)}
-.fv-visitor{background:var(--surface);color:var(--blue-dark);border:1px solid var(--line-dark)}
-.view-question{font-weight:600;font-size:15px;margin:16px 0 0}
 [dir="rtl"] .view-bar{justify-content:flex-start}
 [dir="rtl"] .rep-only{direction:ltr;text-align:left}
 </style>
@@ -292,34 +276,6 @@ table.cmp th.num{text-align:right}
 <main>
   <div id="homeView">
     <section class="hero">
-      <div class="greet-row">
-        <p class="greeting" id="greetText">Hello</p>
-        <button class="text-btn" type="button" id="changeNameBtn" hidden>Change name</button>
-      </div>
-      <div class="name-prompt" id="namePrompt" hidden>
-        <label for="nameInput">What is your name? It stays on this device and is only used to greet you here.</label>
-        <div class="name-row">
-          <input id="nameInput" type="text" autocomplete="name" maxlength="40" placeholder="Your name" />
-          <button class="search-go" type="button" id="nameSave">Save</button>
-        </div>
-        <p class="view-question">Are you a pharma worker or a general visitor?</p>
-        <div class="fv-row">
-          <button type="button" class="fv-rep" id="fvRep">Pharma worker</button>
-          <button type="button" class="fv-visitor" id="fvVisitor">General visitor</button>
-        </div>
-      </div>
-      <script>
-      /* Set the greeting state before first paint so the hero does not shift
-         when app.js loads; app.js applies the same state again on load. */
-      (function () {
-        var n = '', v = '';
-        try { n = localStorage.getItem('pharmaGuideName') || ''; v = localStorage.getItem('pg-view') || ''; } catch (e) {}
-        var g = document.getElementById('greetText'), p = document.getElementById('namePrompt'), c = document.getElementById('changeNameBtn');
-        if (n) { g.textContent = 'Hello, ' + n; c.hidden = false; }
-        else { g.textContent = 'Hello'; c.hidden = true; }
-        p.hidden = !!(n && v);
-      })();
-      </script>
       <svg class="hero-mark" width="76" height="76" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="pgCapM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F56E00"/></linearGradient></defs><path fill="#F57C00" d="M2.5 25 C7 41 24 47 35 42 C41 38.5 45 29 47 18.5 C43 31 33 41 20.5 40.5 C11.5 40 5.5 33 2.5 25 Z"/><rect x="7" y="5" width="9" height="36" rx="4.5" fill="url(#pgCapM)"/><rect x="9.3" y="8.5" width="2.4" height="16" rx="1.2" fill="#FFFFFF" opacity="0.45"/><path class="pg-bowl" fill="#0A2A5E" d="M18.5 5 h10 a15 15 0 0 1 0 30 h-10 z"/><circle cx="28.7" cy="20" r="6" fill="#FFFFFF"/><rect x="28.7" y="18.3" width="14.8" height="3.4" fill="#FFFFFF"/><rect x="27.75" y="16.3" width="1.9" height="7.4" rx="0.5" fill="#0A2A5E"/><rect x="25" y="19.05" width="7.4" height="1.9" rx="0.5" fill="#0A2A5E"/></svg>
       <h1 class="hero-title"><span class="wm-a">Pharma</span> <span class="wm-b">Guide</span></h1>
       <p class="hero-tag">Search any medicine by brand, generic or condition name: uses, dosage, side effects, brands and prices.</p>
@@ -396,6 +352,7 @@ table.cmp th.num{text-align:right}
     <p>Prices: Pakistan market prices, in PKR, DRAP-verified where labelled; others are market prices or derived figures, so verify before use. General information only, not medical advice.</p>
     <p>Price and summary data compiled 5 Dec 2026 from distributor price data, the DRAP PharmaPrice Index and official product labels named on each page.</p>
     <p><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a></p>
+    <p><a href="https://silsilk.com">A SilSilk project</a></p>
   </div>
 </footer>
 
