@@ -486,7 +486,7 @@ function shareHref(g) {
   if (g.quickDose && g.quickDose.length) {
     lines.push('Quick dose: ' + g.quickDose.slice(0, 2).map(function (r) { return publicText(r.label) + ': ' + publicText(r.value); }).join(' '));
   }
-  lines.push('Brands, packs and prices: https://pharma-guide.netlify.app/medicine/' + g.slug + '/');
+  lines.push('Brands, packs and prices: https://pharmaguide.top/medicine/' + g.slug + '/');
   return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
 }
 function repActionsHtml(g) {
@@ -911,8 +911,8 @@ function renderDetail(g) {
 var HOME_LD = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "name": "Pharma Guide", "url": "https://pharma-guide.netlify.app/", "description": "Search any medicine by brand or generic name: uses, dosage, side effects, brands and prices." },
-    { "@type": "Organization", "name": "Pharma Guide", "url": "https://pharma-guide.netlify.app/", "description": "Pharma Guide: an independent medicines reference." }
+    { "@type": "WebSite", "name": "Pharma Guide", "url": "https://pharmaguide.top/", "description": "Search any medicine by brand or generic name: uses, dosage, side effects, brands and prices." },
+    { "@type": "Organization", "name": "Pharma Guide", "url": "https://pharmaguide.top/", "description": "Pharma Guide: an independent medicines reference." }
   ]
 };
 function renderHome() {
