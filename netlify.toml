@@ -23,6 +23,15 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
 
+# Domain move (2026-12-13): the old netlify.app address 301s to the
+# primary domain, path preserved. Listed first so it wins over the
+# path-only rules below.
+[[redirects]]
+  from = "https://pharma-guide.netlify.app/*"
+  to = "https://pharmaguide.top/:splat"
+  status = 301
+  force = true
+
 # Canonical URL form is extensionless (Fix 8). Every .html / index.html
 # form 301s to its extensionless target. All rules are forced: a
 # non-forced redirect never fires when the .html file exists.
