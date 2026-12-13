@@ -75,14 +75,7 @@ main{max-width:1040px;margin:0 auto;padding:0 20px 48px}
 
 /* Hero, search-first home */
 .hero{max-width:760px;margin:0 auto;text-align:center;padding:44px 0 4px}
-.greet-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.greeting{font-size:20px;font-weight:600;margin:0}
-.text-btn{background:none;border:none;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;padding:6px 4px;text-decoration:underline;min-height:0}
 .hero-mark{display:block;margin:0 auto}
-.name-prompt{max-width:420px;margin:0;text-align:left}
-.name-prompt label{font-weight:600;font-size:15px;display:block;margin-bottom:10px}
-.name-row{display:flex;gap:10px;flex-wrap:wrap}
-.name-row input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid #757575;border-radius:4px;background:var(--surface);color:var(--ink);font-family:'Inter',sans-serif}
 .hero-title{font-size:42px;font-weight:800;margin:18px 0 6px;letter-spacing:-.5px}
 .hero-tag{color:var(--muted);font-size:17px;margin:0 auto 26px;max-width:560px}
 .hero-search{display:flex;gap:10px;flex-wrap:wrap}
@@ -258,15 +251,6 @@ table.cmp th.num{text-align:right}
 .cmp-brand{font-weight:700}
 .cmp-mfr{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
 .spec-note{font-size:13.5px;color:var(--muted);margin:6px 0 0;max-width:760px}
-.first-visit{border:1px solid var(--line);border-radius:8px;background:var(--soft2);padding:16px 18px;margin:18px 0 4px;max-width:520px}
-.first-visit h2{margin:0 0 8px;font-size:17px;color:var(--blue-dark)}
-.first-visit label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-.first-visit input[type="text"]{width:100%;padding:9px 10px;border:1px solid var(--line-dark);border-radius:6px;font:inherit;background:var(--surface);color:var(--ink)}
-.fv-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.fv-row button{font-weight:600;font-size:14.5px;border-radius:6px;padding:9px 16px;cursor:pointer}
-.fv-rep{background:var(--blue);color:#fff;border:1px solid var(--blue)}
-.fv-visitor{background:var(--surface);color:var(--blue-dark);border:1px solid var(--line-dark)}
-.view-question{font-weight:600;font-size:15px;margin:16px 0 0}
 [dir="rtl"] .view-bar{justify-content:flex-start}
 [dir="rtl"] .rep-only{direction:ltr;text-align:left}
 </style>
@@ -282,7 +266,6 @@ table.cmp th.num{text-align:right}
 .ur-body p:last-child{margin-bottom:0}
 [dir="rtl"] .hero-title,[dir="rtl"] .hero-tag{text-align:right}
 [dir="rtl"] .hero-search{direction:rtl}
-[dir="rtl"] .greeting{font-family:'Noto Nastaliq Urdu',serif}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Drug","name":"Losartan Potassium","alternateName":["SARTAN"],"dosageForm":["Tablet"],"activeIngredient":"Losartan Potassium","manufacturer":[{"@type":"Organization","name":"Barrett Hodgson"}],"offers":[{"@type":"Offer","name":"SARTAN 50mg 10's","price":893.73,"priceCurrency":"PKR"}]}</script>
 </head>
@@ -305,7 +288,6 @@ table.cmp th.num{text-align:right}
 </header>
 <main>
 <section class="hero">
-<div class="greet-row"><p class="greeting">السلام علیکم</p></div>
 <svg class="hero-mark" width="76" height="76" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="pgCapM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F56E00"/></linearGradient></defs><path fill="#F57C00" d="M2.5 25 C7 41 24 47 35 42 C41 38.5 45 29 47 18.5 C43 31 33 41 20.5 40.5 C11.5 40 5.5 33 2.5 25 Z"/><rect x="7" y="5" width="9" height="36" rx="4.5" fill="url(#pgCapM)"/><rect x="9.3" y="8.5" width="2.4" height="16" rx="1.2" fill="#FFFFFF" opacity="0.45"/><path class="pg-bowl" fill="#0A2A5E" d="M18.5 5 h10 a15 15 0 0 1 0 30 h-10 z"/><circle cx="28.7" cy="20" r="6" fill="#FFFFFF"/><rect x="28.7" y="18.3" width="14.8" height="3.4" fill="#FFFFFF"/><rect x="27.75" y="16.3" width="1.9" height="7.4" rx="0.5" fill="#0A2A5E"/><rect x="25" y="19.05" width="7.4" height="1.9" rx="0.5" fill="#0A2A5E"/></svg>
 <p class="hero-title"><span class="wm-a">Pharma</span> <span class="wm-b">Guide</span></p>
 <p class="hero-tag">کسی بھی دوا کو برانڈ یا جنیرک نام سے تلاش کریں: استعمال، خوراک، مضر اثرات، برانڈ اور قیمتیں۔</p>
@@ -328,9 +310,10 @@ table.cmp th.num{text-align:right}
     <p>Prices: Pakistan market prices, in PKR, DRAP-verified where labelled; others are market prices or derived figures, so verify before use. General information only, not medical advice.</p>
     <p>Price and summary data compiled 5 Dec 2026 from distributor price data, the DRAP PharmaPrice Index and official product labels named on each page.</p>
     <p><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a></p>
+    <p><a href="https://silsilk.com">A SilSilk project</a></p>
   </div>
 </footer>
 <script>(function () {var lb = document.getElementById("lightbox");var img = document.getElementById("lightboxImg");var cap = document.getElementById("lightboxCap");var photos = [], idx = 0, label = "";function show() { img.src = photos[idx]; img.alt = label; cap.textContent = label + (photos.length > 1 ? ", photo " + (idx + 1) + " of " + photos.length + ", tap the photo for the next one." : ""); }function open(p, l) { photos = p; idx = 0; label = l; show(); lb.hidden = false; document.getElementById("lightboxClose").focus(); }function close() { lb.hidden = true; img.removeAttribute("src"); }document.querySelectorAll("[data-photo]").forEach(function (btn) { btn.addEventListener("click", function () { var p = JSON.parse(btn.getAttribute("data-photos") || "[]"); if (p.length) open(p, btn.getAttribute("data-cap") || "Pack photo"); }); });img.addEventListener("click", function () { if (photos.length > 1) { idx = (idx + 1) % photos.length; show(); } });document.getElementById("lightboxClose").addEventListener("click", close);lb.addEventListener("click", function (e) { if (e.target === lb) close(); });document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });})();</script>
-<script>(function () {var params = new URLSearchParams(location.search);function setView(v, save) { document.body.setAttribute("data-view", v); var t = document.getElementById("viewToggle"); if (t) t.checked = (v === "rep"); if (save) { try { localStorage.setItem("pg-view", v); } catch (e) {} } }var initial = params.get("view");if (initial !== "rep" && initial !== "visitor") { try { initial = localStorage.getItem("pg-view"); } catch (e) { initial = null; } }setView(initial === "rep" ? "rep" : "visitor", false);var toggle = document.getElementById("viewToggle");if (toggle) toggle.addEventListener("change", function () { setView(toggle.checked ? "rep" : "visitor", true); });var fv = document.getElementById("firstVisit");var stored = null; try { stored = localStorage.getItem("pg-view"); } catch (e) {}if (fv && !stored && !params.get("view")) fv.hidden = false;function answer(v) { var nameEl = document.getElementById("fvName"); var name = nameEl ? nameEl.value.trim() : ""; try { if (name) localStorage.setItem("pharmaGuideName", name); } catch (e) {} setView(v, true); if (fv) fv.hidden = true; }var br = document.getElementById("fvRep"), bv = document.getElementById("fvVisitor");if (br) br.addEventListener("click", function () { answer("rep"); });if (bv) bv.addEventListener("click", function () { answer("visitor"); });function pins() { try { return JSON.parse(localStorage.getItem("pg-pins") || "[]"); } catch (e) { return []; } }document.querySelectorAll("[data-pin]").forEach(function (pin) { var slug = pin.getAttribute("data-pin"); function paint() { var on = pins().indexOf(slug) !== -1; pin.setAttribute("aria-pressed", on ? "true" : "false"); pin.textContent = on ? "Pinned" : "Pin this medicine"; } paint(); pin.addEventListener("click", function () { var list = pins(), i = list.indexOf(slug); if (i === -1) list.push(slug); else list.splice(i, 1); try { localStorage.setItem("pg-pins", JSON.stringify(list)); } catch (e) {} paint(); }); });})();</script>
+<script>(function () {var params = new URLSearchParams(location.search);function setView(v, save) { document.body.setAttribute("data-view", v); var t = document.getElementById("viewToggle"); if (t) t.checked = (v === "rep"); if (save) { try { localStorage.setItem("pg-view", v); } catch (e) {} } }var initial = params.get("view");if (initial !== "rep" && initial !== "visitor") { try { initial = localStorage.getItem("pg-view"); } catch (e) { initial = null; } }setView(initial === "rep" ? "rep" : "visitor", false);var toggle = document.getElementById("viewToggle");if (toggle) toggle.addEventListener("change", function () { setView(toggle.checked ? "rep" : "visitor", true); });function pins() { try { return JSON.parse(localStorage.getItem("pg-pins") || "[]"); } catch (e) { return []; } }document.querySelectorAll("[data-pin]").forEach(function (pin) { var slug = pin.getAttribute("data-pin"); function paint() { var on = pins().indexOf(slug) !== -1; pin.setAttribute("aria-pressed", on ? "true" : "false"); pin.textContent = on ? "Pinned" : "Pin this medicine"; } paint(); pin.addEventListener("click", function () { var list = pins(), i = list.indexOf(slug); if (i === -1) list.push(slug); else list.splice(i, 1); try { localStorage.setItem("pg-pins", JSON.stringify(list)); } catch (e) {} paint(); }); });})();</script>
 </body>
 </html>
