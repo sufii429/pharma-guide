@@ -350,6 +350,7 @@ s = s.replace(/\bis not stated in the product information and could not be verif
   s = s.replace(/\bis listed in secondary sources with a third active, ([^.;]+?), alongside the same two actives, whether ([^.;]+?) also contains ([^.;]+?) is NOT stated in the ([^.;]+?) list and is not stated here;/gi, 'may contain a third active, $1, alongside the same two actives; whether $2 also contains $3 is being confirmed from the pack;');
   /* Punctuation cleanup after removals. */
   s = s.replace(/\s+([,.;:])/g, '$1');
+  s = s.replace(/,;/g, ';');
   s = s.replace(/([.;])\s*([.;])/g, '$1');
   s = s.replace(/\(\s*\)/g, '');
   s = s.replace(/\s{2,}/g, ' ');
@@ -376,6 +377,7 @@ function publicSourceText(t) {
    states the limit once, so the strength field itself stays clean. */
 function publicStrength(t) {
   var s = String(t == null ? '' : t);
+  s = s.replace(/,\s*(?:concentration|strength|composition|amounts?) being confirmed\b/gi, '');
   s = s.replace(/,?\s*(?:concentration|strength|composition|amounts?|per[-\w ]*?) being confirmed\.?$/i, '');
   s = s.replace(/\s*\(being confirmed\)\s*$/i, '');
   s = s.replace(/\bStrength per ampoule NOT YET VERIFIED\b/i, 'Injection');
@@ -576,7 +578,7 @@ function comparisonHtml(g) {
       if (pb) return 1;
       return (g.skus[a].price_info.price || 0) - (g.skus[b].price_info.price || 0);
     });
-    rows += '<tr class="grp"><td colspan="4">' + esc(groupLabel(g.skus[idx[0]])) + '</td></tr>';
+    rows += '<tr class="grp"><td colspan="4">' + esc(publicStrength(groupLabel(g.skus[idx[0]]))) + '</td></tr>';
     idx.forEach(function (i) {
       var s = g.skus[i];
       var per = perUnitText(s, true);
