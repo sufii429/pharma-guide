@@ -891,19 +891,26 @@ function renderDetail(g) {
   document.title = ov ? ov.title : g.generic + ': Uses, Dosage, Side Effects, Brands & Price | Pharma Guide';
   var meta = document.querySelector('meta[name="description"]');
   meta.setAttribute('content', ov ? ov.desc : g.generic + ' (' + brands.join(', ') + '): uses, indications, dosage, side effects and warnings, plus packs and prices with source labels. Pharma Guide.');
-  /* Schema offers only for SKUs with a known price; a null price offer
-     triggers Search Console "Missing field price" errors and no price
-     is ever invented. Unpriced SKUs still show as being confirmed.
+  /* Schema offers only for SKUs with a known price AND a real pack
+     photo; a null price offer triggers Search Console "Missing field
+     price" and an offer without an image triggers "Missing field
+     image". No price and no placeholder image is ever invented: the
+     offer image is the SKU's own pack photo, SKUs without one get no
+     offer, and the product level image is the first real pack photo
+     on the page, if any.
      Keep in sync with tools/generate-static-pages.js. */
   var offers = g.skus
-    .filter(function (s) { return s.price_info && s.price_info.price != null && s.price_info.price > 0; })
-    .map(function (s) { return { "@type": "Offer", "name": s.brand + " " + s.strength + " " + s.pack, "price": s.price_info.price, "priceCurrency": "PKR" }; });
+    .filter(function (s) { return s.price_info && s.price_info.price != null && s.price_info.price > 0 && photosOf(s).length; })
+    .map(function (s) { return { "@type": "Offer", "name": s.brand + " " + s.strength + " " + s.pack, "price": s.price_info.price, "priceCurrency": "PKR", "image": "https://pharmaguide.top/" + photosOf(s)[0] }; });
   var ld = {
     "@context": "https://schema.org", "@type": "Drug", "name": g.generic, "alternateName": brands,
     "dosageForm": Array.from(new Set(g.skus.map(function (s) { return s.form; }))),
     "activeIngredient": g.generic,
     "manufacturer": mfrs.map(function (mn) { return { "@type": "Organization", "name": mn }; })
   };
+  for (var i = 0; i < g.skus.length; i++) {
+    if (photosOf(g.skus[i]).length) { ld.image = "https://pharmaguide.top/" + photosOf(g.skus[i])[0]; break; }
+  }
   if (offers.length) ld.offers = offers;
   document.getElementById('ldDetail').textContent = JSON.stringify(ld);
   window.scrollTo(0, 0);
