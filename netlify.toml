@@ -88,3 +88,102 @@
   to = "/antibiotics/"
   status = 301
   force = true
+
+# Composition confirmed 2026-12-14: old being-confirmed slugs 301 to
+# their confirmed generic pages (merged or renamed).
+[[redirects]]
+  from = "/medicine/downox-composition-being-confirmed"
+  to = "/medicine/zolpidem-tartrate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/downox-composition-being-confirmed/"
+  to = "/medicine/zolpidem-tartrate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/atvuroq-composition-being-confirmed"
+  to = "/medicine/daprodustat/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/atvuroq-composition-being-confirmed/"
+  to = "/medicine/daprodustat/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/mom-folic-fort-composition-being-confirmed"
+  to = "/medicine/myo-inositol-d-chiro-inositol-l-methylfolate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/mom-folic-fort-composition-being-confirmed/"
+  to = "/medicine/myo-inositol-d-chiro-inositol-l-methylfolate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/cosmetic-hair-shampoo-composition-being-confirmed"
+  to = "/medicine/euthrix-ultra-shampoo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/cosmetic-hair-shampoo-composition-being-confirmed/"
+  to = "/medicine/euthrix-ultra-shampoo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/hair-growth-serum-composition-being-confirmed"
+  to = "/medicine/velucio-hair-serum/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/hair-growth-serum-composition-being-confirmed/"
+  to = "/medicine/velucio-hair-serum/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/migbet-composition-being-confirmed"
+  to = "/medicine/mirabegron/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/migbet-composition-being-confirmed/"
+  to = "/medicine/mirabegron/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/solidow-composition-being-confirmed"
+  to = "/medicine/solifenacin-succinate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/solidow-composition-being-confirmed/"
+  to = "/medicine/solifenacin-succinate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/neo-fansidar-powder-composition-being-confirmed"
+  to = "/medicine/dihydroartemisinin-piperaquine-phosphate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicine/neo-fansidar-powder-composition-being-confirmed/"
+  to = "/medicine/dihydroartemisinin-piperaquine-phosphate/"
+  status = 301
+  force = true
+
