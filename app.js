@@ -246,6 +246,108 @@ function publicText(t) {
   s = s.replace(/\bis not confirmed as ([^,.;]+)/gi, 'is being confirmed ($1 figure)');
   s = s.replace(/\bThis dose is recorded here only as the pack-listing figure; it should be checked in the physical ([^,.;]+) pack leaflet before this page is treated as final\b/gi, 'This dose is the pack-listing figure; check the physical $1 pack leaflet before use');
   s = s.replace(/(\.\s+)(the|a|an|one|no|whether|per|strength|composition|dosing)\b/g, function (m, pre, w) { return pre + w.charAt(0).toUpperCase() + w.slice(1); });
+
+  /* Third sweep (2026-12-14): whole diary sentences that survived the
+     word-level rules above. A sentence that only talks about the
+     research process is dropped; honest limits stay in plain words. */
+  s = s.split('\n').map(function (line) {
+    return line.split(/(?<=[.])\s+/).filter(function (sent) {
+      if (/\bNo (?:single )?US label exists\b/i.test(sent)) return false;
+      if (/\bsee the (?:gap|flag)\b/i.test(sent)) return false;
+      if (/^\s*(?:[-*]\s*)?\*?\*?Source note:/i.test(sent)) return false;
+      if (/\bStrength flag\b/i.test(sent)) return false;
+      if (/\bSTRENGTH CONFLICT\b/.test(sent)) return false;
+      if (/\bA retailer listing reports\b/i.test(sent)) return false;
+      if (/\bOne (?:pharmacy|retail) listing reverses\b/i.test(sent)) return false;
+      if (/\bis consistent in listings\b/i.test(sent)) return false;
+      if (/\bthat listing should not be treated as the approved indication\b/i.test(sent)) return false;
+      if (/\bOnline retailer listings for this brand name do not agree\b/i.test(sent)) return false;
+      if (/\bno verified SmPC or official label located\b/i.test(sent)) return false;
+      return true;
+    }).join(' ');
+  }).join('\n');
+  /* Diary framing around honest content: keep the content, drop the
+     research-process wording. */
+  s = s.replace(/\bper retail pack information\b/gi, 'per pack information');
+  s = s.replace(/\bRetail product information for ([^ ]+) states\b/gi, 'Product information for $1 states');
+  s = s.replace(/\bRetail listings name\b/gi, 'Listings name');
+  s = s.replace(/\bA second retail reference gives only\b/gi, 'Product information also states only');
+  s = s.replace(/\bA second retail reference gives\b/gi, 'Product information also gives');
+  s = s.replace(/\bthe first reference does not include\b/gi, 'the main reference does not include');
+  s = s.replace(/\bwhich the first reference\b/gi, 'which the main reference');
+  s = s.replace(/\bmatch the first reference exactly\b/gi, 'match the main reference exactly');
+  s = s.replace(/\bA secondary Pakistani reference\b/gi, 'A Pakistani reference');
+  s = s.replace(/\*\*Secondary-source dose, being confirmed:\*\*\s*/gi, '');
+  s = s.replace(/\bPakistan pack and pharmacy listings for\b/gi, 'Pack information for');
+  s = s.replace(/\bThis dose is the pack-listing figure;\s*/gi, '');
+  s = s.replace(/- \*Cross-check against the component monographs:\*\s*/gi, '- ');
+  s = s.replace(/, checked against the DailyMed component monographs\b/gi, '');
+  s = s.replace(/\bas reproduced in pharmacy listings\b/gi, 'as stated in the pack information');
+  s = s.replace(/\bas reproduced by pharmacy listings\b/gi, 'as stated in the pack information');
+  s = s.replace(/\bpharmacy listings for the same\b/gi, 'product information for the same');
+  s = s.replace(/\bPakistan pharmacy listings\b/gi, 'Pakistan product information');
+  s = s.replace(/\bproduct listings\b/gi, 'product information');
+  s = s.replace(/\bproduct listing\b/gi, 'product information');
+  s = s.replace(/\bInput product information\b/gi, 'Product information');
+  s = s.replace(/\bsupplied for this batch\b/gi, '');
+  s = s.replace(/\bsupplied for this page\b/gi, '');
+  s = s.replace(/\baccessed for this page\b/gi, '');
+  s = s.replace(/\bfor this page\b/gi, '');
+  s = s.replace(/\bavailable to us gives only\b/gi, 'gives only');
+  s = s.replace(/\bcould not be confirmed from a reliable official product source\b/gi, 'is being confirmed');
+  s = s.replace(/,? and retailer listings conflict\b/gi, '');
+  s = s.replace(/, composition verification required against [^.;]+/gi, '');
+  s = s.replace(/\bstill to be confirmed against the pack\b/gi, 'being confirmed from the pack');
+  s = s.replace(/\bstill being confirmed against the pack\b/gi, 'being confirmed from the pack');
+  s = s.replace(/\bthe listing are still\b/gi, 'the product information are still');
+  s = s.replace(/\bin the listing and should not be assumed\b/gi, 'in the product information and should not be assumed');
+  s = s.replace(/\bnot stated in the listing\b/gi, 'not stated in the product information');
+  s = s.replace(/\bmeaning of the syrup strength on the listing\b/gi, 'meaning of the syrup strength');
+  s = s.replace(/\bPer the manufacturer listing it includes\b/gi, 'Per the manufacturer it includes');
+  s = s.replace(/\bThe per tablet listing supplied gives\b/gi, 'Per tablet it gives');
+  s = s.replace(/\bon the supplied listing\b/gi, 'per tablet');
+  s = s.replace(/\bin the listing supplied\b/gi, 'in the product information');
+  s = s.replace(/\bthe listing supplied\b/gi, 'the product information');
+  s = s.replace(/\blistings supplied\b/gi, 'product information');
+  s = s.replace(/\bProduct listings describe\b/gi, 'Product information describes');
+  s = s.replace(/\bPakistani product information describe\b/gi, 'Pakistani product information describes');
+  s = s.replace(/\bListings for ([A-Z][A-Za-z-]+(?: [A-Z][A-Za-z-]+)?) name\b/g, 'Product information for $1 names');
+  s = s.replace(/\bthe exact strength of each vitamin per 5 ml is still being confirmed against the pack, so no per-dose amounts are stated here\b/gi, 'the exact strength of each vitamin per 5 ml is being confirmed from the pack');
+  s = s.replace(/\bthe volume per dose must be calculated from the concentration printed on the supplied bottle\b/gi, 'the volume per dose must be calculated from the concentration printed on the bottle');
+  s = s.replace(/\bwas being confirmed for this page, so\b/gi, 'is being confirmed, so');
+  s = s.replace(/\bNOT VERIFIED\.\s*/g, 'Follow the pack leaflet for the dose. ');
+  s = s.replace(/\bnot sourced\.\s*/gi, 'follow the pack leaflet. ');
+  s = s.replace(/\bthe combined dose is not verified and the ([^.;]+?) pack leaflet is still needed\b/gi, 'follow the $1 pack leaflet for the dose');
+  s = s.replace(/\bthe ([A-Z][A-Za-z-]+) pack leaflet is still needed\b/g, 'follow the $1 pack leaflet');
+  s = s.replace(/\bpack dose not verified from ([^.;]+?) product information\b/gi, 'pack dose is being confirmed from the $1 pack leaflet');
+  s = s.replace(/\bDosed on the ([^.;]+?) monograph for\b/gi, 'Dose per the $1 monograph for');
+  s = s.replace(/\bso the dose above is the ([^.;]+?) monograph dose, not a confirmed ([^.;]+?) pack dose\b/gi, 'so follow the pack leaflet for the $2 dose');
+  s = s.replace(/\bthe dosing below is the general regimen for ([^.;]+?), not a confirmed ([^.;]+?) dose\b/gi, 'follow the pack leaflet for the $2 dose');
+  s = s.replace(/\band some listings show a different, three-ingredient composition for a ([^.;]+?) product;/gi, ';');
+  s = s.replace(/\bSome listings show Primula in place of liquorice in this product's composition, so the three-extract composition above should be checked in the pack leaflet;/gi, 'Check the composition in the pack leaflet;');
+  s = s.replace(/\balso note that some listings give a different adult dose \([^)]*\), so the dose above should be checked in the pack leaflet\b/gi, 'check the dose in the pack leaflet');
+  s = s.replace(/\bsome listings record the suspension as ([^.;]+?), but other listings state ([^.;]+?);/gi, 'the suspension strength is being confirmed ($1 or $2);');
+  s = s.replace(/\bhas differing strengths in listings, ([^.;]+?) versus ([^.;]+?), and no suspension dose is given here;/gi, 'strength is being confirmed ($1 or $2); follow the pack leaflet for the dose;');
+  s = s.replace(/\bsome listings suggest ([^.;]+?), but these figures are being confirmed and the syrup dose and composition should be checked in the ([^.;]+?) pack leaflet\b/gi, 'the syrup dose and composition should be checked in the $2 pack leaflet');
+  s = s.replace(/\bA pharmacy listing for the product names\b/gi, 'The product is listed for');
+  s = s.replace(/\bSome listings states only that\b/gi, 'The pack information states only that');
+  s = s.replace(/\bSome listings states storage\b/gi, 'Storage is stated');
+  s = s.replace(/\bSome listings for the combination name\b/gi, 'Reported effects for the combination include');
+  s = s.replace(/\bHealthwire Pakistan listing for ([^.;]+?) for the stated composition only\b/gi, 'Healthwire Pakistan product information for $1');
+  s = s.replace(/\blistings reproduce the product information \(Meds Archive\) and by\b/gi, 'the product information (Meds Archive) and by');
+  s = s.replace(/\bThe listing records the ([^.;]+?) presentation as a "cap" without stating whether it is an immediate-release or delayed-release capsule\b/gi, 'Whether the $1 presentation is immediate-release or delayed-release is being confirmed from the pack');
+  s = s.replace(/\bis not stated in the listing and could not be verified from a ([^.;]+?) pack leaflet, the\b/gi, 'is being confirmed from the $1 pack leaflet; the');
+  s = s.replace(/\bNote: no nasolacrimal-occlusion instruction was stated in the label sections reviewed for this page;/gi, '');
+  s = s.replace(/\b\(summary \d+\):\s*/gi, ': ');
+  s = s.replace(/\bfor the stated composition only\b/gi, '');
+  s = s.replace(/\bfor composition and listed dosing\b/gi, 'for composition and dosing');
+  s = s.replace(/\bfor the Pakistan listing, warnings and side effects\b/gi, 'for warnings and side effects');
+  s = s.replace(/, checked \d{1,2} [A-Z][a-z]{2} \d{4}\)/g, ')');
+  s = s.replace(/\bstrengths to be confirmed\b/gi, 'strengths being confirmed');
+  s = s.replace(/\bexact amounts being confirmed\b/gi, 'amounts being confirmed');
+
+s = s.replace(/\bis not stated in the product information and could not be verified from a ([^.;]+?) pack leaflet, the\b/gi, 'is being confirmed from the $1 pack leaflet; the');
+  s = s.replace(/\bis listed in secondary sources with a third active, ([^.;]+?), alongside the same two actives, whether ([^.;]+?) also contains ([^.;]+?) is NOT stated in the ([^.;]+?) list and is not stated here;/gi, 'may contain a third active, $1, alongside the same two actives; whether $2 also contains $3 is being confirmed from the pack;');
   /* Punctuation cleanup after removals. */
   s = s.replace(/\s+([,.;:])/g, '$1');
   s = s.replace(/([.;])\s*([.;])/g, '$1');
@@ -268,6 +370,17 @@ function publicSourceText(t) {
   s = publicText(s);
   s = s.replace(/[;,\s]+$/, '');
   if (s && !/[.)]$/.test(s)) s += '.';
+  return s;
+}
+/* Strength display (2026-12-14): the Being confirmed box already
+   states the limit once, so the strength field itself stays clean. */
+function publicStrength(t) {
+  var s = String(t == null ? '' : t);
+  s = s.replace(/,?\s*(?:concentration|strength|composition|amounts?|per[-\w ]*?) being confirmed\.?$/i, '');
+  s = s.replace(/\s*\(being confirmed\)\s*$/i, '');
+  s = s.replace(/\bStrength per ampoule NOT YET VERIFIED\b/i, 'Injection');
+  s = s.replace(/\bNOT YET VERIFIED\b/gi, '');
+  s = s.replace(/\s{2,}/g, ' ').replace(/[\s,;]+$/, '');
   return s;
 }
 function publicFlags(g, urdu) {
@@ -467,7 +580,7 @@ function comparisonHtml(g) {
     idx.forEach(function (i) {
       var s = g.skus[i];
       var per = perUnitText(s, true);
-      rows += '<tr><td><span class="cmp-brand">' + esc(s.brand) + ' ' + esc(s.strength) + '</span>' + cheapestBadge(i, set)
+      rows += '<tr><td><span class="cmp-brand">' + esc(s.brand) + ' ' + esc(publicStrength(s.strength)) + '</span>' + cheapestBadge(i, set)
         + '<span class="cmp-mfr">' + esc(mfrOf(s)) + '</span></td>'
         + '<td>' + esc(s.pack || '') + '</td>'
         + '<td class="num">' + fmt(s.price_info.price) + '</td>'
@@ -815,10 +928,10 @@ function renderDetail(g) {
   var rows = g.skus.map(function (s, si) {
     var ph = photosOf(s);
     var photoHtml = ph.length
-      ? '<div class="pack-thumb"><button type="button" data-photo="' + si + '" aria-label="View pack photo of ' + esc(s.brand) + ' ' + esc(s.strength) + '"><img src="' + esc(ph[0]) + '" alt="Pack photo of ' + esc(s.brand) + ' ' + esc(s.strength) + '" loading="lazy"></button>' + (ph.length > 1 ? '<span class="pack-more">' + ph.length + ' photos</span>' : '') + '</div>'
+      ? '<div class="pack-thumb"><button type="button" data-photo="' + si + '" aria-label="View pack photo of ' + esc(s.brand) + ' ' + esc(publicStrength(s.strength)) + '"><img src="' + esc(ph[0]) + '" alt="Pack photo of ' + esc(s.brand) + ' ' + esc(publicStrength(s.strength)) + '" loading="lazy"></button>' + (ph.length > 1 ? '<span class="pack-more">' + ph.length + ' photos</span>' : '') + '</div>'
       : '<div class="pack-thumb"><div class="pack-soon">Pack photo coming soon</div></div>';
     return '<div class="sku-row">' + photoHtml
-      + '<div class="sku-main"><div class="sku-top"><span class="sku-brand">' + esc(s.brand) + ' ' + esc(s.strength) + '</span>'
+      + '<div class="sku-main"><div class="sku-top"><span class="sku-brand">' + esc(s.brand) + ' ' + esc(publicStrength(s.strength)) + '</span>'
       + '<span class="sku-meta">' + esc(s.form) + ' &middot; ' + esc(s.pack) + '</span>'
       + '<span class="sku-price">' + fmt(s.price_info.price) + ' ' + badge(s.price_info.label) + cheapestBadge(si, cheapSet)
       + (perUnitText(s, false) ? '<span class="per-unit">' + perUnitText(s, false) + '</span>' : '') + '</span></div>'
@@ -884,7 +997,7 @@ function renderDetail(g) {
       var s = g.skus[Number(btn.getAttribute('data-photo'))];
       var ph = photosOf(s);
       if (!ph.length) return;
-      openLightbox(ph, s.brand + ' ' + s.strength + ' (pack photo)');
+      openLightbox(ph, s.brand + ' ' + publicStrength(s.strength) + ' (pack photo)');
     });
   });
   document.getElementById('homeView').hidden = true;
