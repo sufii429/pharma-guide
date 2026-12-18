@@ -422,16 +422,25 @@ function brandsOf(g) {
   g.skus.forEach(function (s) { if (!seen[s.brand]) { seen[s.brand] = 1; out.push(s.brand); } });
   return out;
 }
+/* Headline "From" price: only DRAP-verified or Market price figures
+   may lead a card, hub list or meta description. Derived, To be
+   confirmed and Discontinued figures stay on the detail page with
+   their own labels, never as the headline price. Keep in sync:
+   deploy/app.js and tools/generate-static-pages.js. */
+function headlinePriceSku(s) {
+  return s.price_info.price != null
+    && (s.price_info.label === 'DRAP-verified' || s.price_info.label === 'Market price');
+}
 function cheapestSku(g) {
   var best = null;
   g.skus.forEach(function (s) {
-    if (s.price_info.price != null && (best === null || s.price_info.price < best.price_info.price)) best = s;
+    if (headlinePriceSku(s) && (best === null || s.price_info.price < best.price_info.price)) best = s;
   });
-  return best || g.skus[0];
+  return best;
 }
 function minPrice(g) {
-  var ps = g.skus.map(function (s) { return s.price_info.price; }).filter(function (x) { return x != null; });
-  return ps.length ? Math.min.apply(null, ps) : null;
+  var best = cheapestSku(g);
+  return best ? best.price_info.price : null;
 }
 function mfrOf(s) { return s.manufacturer || 'Barrett Hodgson'; }
 function mfrsOf(g) {
@@ -780,10 +789,11 @@ function renderList() {
   var list = rankedList();
   var html = list.map(function (g) {
     var brands = brandsOf(g);
+    var cheap = cheapestSku(g);
     return '<section class="card"><h3><a href="/medicine/' + g.slug + '/">' + esc(g.generic) + '</a></h3>'
       + '<div class="brands">' + brands.map(function (b) { return '<span class="chip">' + esc(b) + '</span>'; }).join('') + '</div>'
       + '<div class="meta">' + esc(g.tclass) + ' | ' + esc(catOf(g)) + ' | ' + g.skus.length + ' pack' + (g.skus.length > 1 ? 's' : '') + '</div>'
-      + '<div class="price-line">From <b>' + fmt(minPrice(g)) + '</b> ' + badge(cheapestSku(g).price_info.label) + '</div>'
+      + (cheap ? '<div class="price-line">From <b>' + fmt(cheap.price_info.price) + '</b> ' + badge(cheap.price_info.label) + '</div>' : '')
       + '<a class="open-link" href="/medicine/' + g.slug + '/">View brands, prices and summary</a></section>';
   }).join('');
   document.getElementById('cards').innerHTML = html;
