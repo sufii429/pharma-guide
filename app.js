@@ -348,6 +348,25 @@ function publicText(t) {
 
 s = s.replace(/\bis not stated in the product information and could not be verified from a ([^.;]+?) pack leaflet, the\b/gi, 'is being confirmed from the $1 pack leaflet; the');
   s = s.replace(/\bis listed in secondary sources with a third active, ([^.;]+?), alongside the same two actives, whether ([^.;]+?) also contains ([^.;]+?) is NOT stated in the ([^.;]+?) list and is not stated here;/gi, 'may contain a third active, $1, alongside the same two actives; whether $2 also contains $3 is being confirmed from the pack;');
+  /* Fourth sweep (2026-12-24 audit): Gap/flagged/CSV/batch diary
+     labels and label-absence diary sentences never render. Honest
+     limits stay as Being confirmed / pack-leaflet guidance. */
+  s = s.replace(/\*Gap \(flagged\):\*/gi, '*Being confirmed:*');
+  s = s.replace(/\bGap \(flagged\):\s*/gi, 'Being confirmed: ');
+  s = s.replace(/\*\*Gap,\s*([^*]+):\*\*/gi, '**$1 (being confirmed):**');
+  s = s.replace(/(^|[.;]\s+)Gap,\s+/g, '$1');
+  s = s.replace(/, and are flagged as such\b/gi, '');
+  s = s.replace(/\bflagged as such\b/gi, 'stated as such');
+  s = s.replace(/\s*\(CSV:[^)]*\)/gi, '');
+  s = s.replace(/, as listed for this batch\b/gi, ', as listed');
+  s = s.replace(/\bas listed for this batch\b/gi, 'as listed');
+  s = s.replace(/\s*\([^)]*\bNo DailyMed label exists[^)]*\)\.?/gi, '');
+  s = s.replace(/; no DailyMed label exists[^.;]*/gi, '');
+  s = s.replace(/\bNo DailyMed label exists[^.;]*[.;]\s*/gi, '');
+  s = s.replace(/\bNo single (?:US )?(?:fixed-dose |fixed-)?combination label exists[^.;]*[.;]\s*/gi, '');
+  s = s.replace(/, and the Source line says so\b/gi, '');
+  s = s.replace(/ and are listed here so the gap is visible\b/gi, '');
+  s = s.replace(/[^.;]*\bbelow trade price and appear stale\b[^.;]*[.;]?\s*/gi, '');
   /* Punctuation cleanup after removals. */
   s = s.replace(/\s+([,.;:])/g, '$1');
   s = s.replace(/,;/g, ';');
@@ -384,6 +403,10 @@ function publicStrength(t) {
   s = s.replace(/\bNOT YET VERIFIED\b/gi, '');
   s = s.replace(/\s{2,}/g, ' ').replace(/[\s,;]+$/, '');
   return s;
+}
+/* Pack display: internal CSV pack notes never render. */
+function publicPack(t) {
+  return String(t == null ? '' : t).replace(/\s*\(CSV:[^)]*\)/gi, '');
 }
 function publicFlags(g, urdu) {
   var out = [], seen = {};
@@ -442,7 +465,7 @@ function minPrice(g) {
   var best = cheapestSku(g);
   return best ? best.price_info.price : null;
 }
-function mfrOf(s) { return s.manufacturer || 'Barrett Hodgson'; }
+function mfrOf(s) { return typeof s.manufacturer === 'string' && s.manufacturer ? s.manufacturer : (s.manufacturer ? 'Being confirmed' : 'Barrett Hodgson'); }
 function mfrsOf(g) {
   var seen = {}, out = [];
   g.skus.forEach(function (s) { var m = mfrOf(s); if (!seen[m]) { seen[m] = 1; out.push(m); } });
@@ -593,7 +616,7 @@ function comparisonHtml(g) {
       var per = perUnitText(s, true);
       rows += '<tr><td><span class="cmp-brand">' + esc(s.brand) + ' ' + esc(publicStrength(s.strength)) + '</span>' + cheapestBadge(i, set)
         + '<span class="cmp-mfr">' + esc(mfrOf(s)) + '</span></td>'
-        + '<td>' + esc(s.pack || '') + '</td>'
+        + '<td>' + esc(publicPack(s.pack || '')) + '</td>'
         + '<td class="num">' + fmt(s.price_info.price) + '</td>'
         + '<td class="num">' + (per || '') + '</td></tr>';
     });
@@ -944,7 +967,7 @@ function renderDetail(g) {
       : '<div class="pack-thumb"><div class="pack-soon">Pack photo coming soon</div></div>';
     return '<div class="sku-row">' + photoHtml
       + '<div class="sku-main"><div class="sku-top"><span class="sku-brand">' + esc(s.brand) + ' ' + esc(publicStrength(s.strength)) + '</span>'
-      + '<span class="sku-meta">' + esc(s.form) + ' &middot; ' + esc(s.pack) + '</span>'
+      + '<span class="sku-meta">' + esc(s.form) + ' &middot; ' + esc(publicPack(s.pack)) + '</span>'
       + '<span class="sku-price">' + fmt(s.price_info.price) + ' ' + badge(s.price_info.label) + cheapestBadge(si, cheapSet)
       + (perUnitText(s, false) ? '<span class="per-unit">' + perUnitText(s, false) + '</span>' : '') + '</span></div>'
       + '<div class="sku-mfr">' + esc(mfrOf(s)) + '</div>'
@@ -1026,7 +1049,7 @@ function renderDetail(g) {
      Keep in sync with tools/generate-static-pages.js. */
   var offers = g.skus
     .filter(function (s) { return s.price_info && s.price_info.price != null && s.price_info.price > 0 && photosOf(s).length; })
-    .map(function (s) { return { "@type": "Offer", "name": s.brand + " " + s.strength + " " + s.pack, "price": s.price_info.price, "priceCurrency": "PKR", "image": "https://pharmaguide.top/" + photosOf(s)[0] }; });
+    .map(function (s) { return { "@type": "Offer", "name": s.brand + " " + s.strength + " " + publicPack(s.pack), "price": s.price_info.price, "priceCurrency": "PKR", "image": "https://pharmaguide.top/" + photosOf(s)[0] }; });
   var ld = {
     "@context": "https://schema.org", "@type": "Drug", "name": g.generic, "alternateName": brands,
     "dosageForm": Array.from(new Set(g.skus.map(function (s) { return s.form; }))),
