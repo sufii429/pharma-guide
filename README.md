@@ -44,7 +44,7 @@ already sets the service-worker and asset cache headers.
 
 ## Data sources
 
-- **BH core (230 SKUs):** Al Arfeen BARRETTSmart sheet, 1–3 Dec 2026.
+- **BH core (230 SKUs):** Al Arfeen BARRETTSmart sheet, 1-3 Dec 2026.
 - **Competitors:** Searle (168 products) and Continental (88 rows) distributor
   lists, mapped to generics and verified against the DRAP PharmaPrice
   Index (MedInfoBase / Medira / RxAll) and market listings (DVAGO and

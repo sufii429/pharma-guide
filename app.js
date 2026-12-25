@@ -869,7 +869,7 @@ function mdHtml(text) {
    changing any wording. */
 function splitDose(body) {
   var b = body.trim().replace(/\.$/, '');
-  var fm = b.match(/\b(q\d+(?:\s*[-–]\s*\d+)?\s*h(?:ours?)?|q\d+(?:\s*[-–]\s*\d+)?h|once daily|twice daily|three times daily|once a day|every\s+[^,;.]+|single\s+(?:\d|dose)[^,;.]*|daily\b[^,;.]*)/i);
+  var fm = b.match(/\b(q\d+(?:\s*[-\u2013]\s*\d+)?\s*h(?:ours?)?|q\d+(?:\s*[-\u2013]\s*\d+)?h|once daily|twice daily|three times daily|once a day|every\s+[^,;.]+|single\s+(?:\d|dose)[^,;.]*|daily\b[^,;.]*)/i);
   if (fm && fm.index > 0) {
     var dose = b.slice(0, fm.index).trim().replace(/[,\s]+$/, '');
     var freq = (fm[0] + b.slice(fm.index + fm[0].length)).trim();
@@ -877,7 +877,7 @@ function splitDose(body) {
   }
   var cut = b.search(/[;.]\s/);
   if (cut > 0) return [mdInline(b.slice(0, cut).trim()), mdInline(b.slice(cut + 1).trim().replace(/^[;.]\s*/, ''))];
-  return [mdInline(b), '–'];
+  return [mdInline(b), '-'];
 }
 function doseTable(rows) {
   if (!rows.length) return '';
