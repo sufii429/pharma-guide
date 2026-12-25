@@ -42,6 +42,12 @@
   force = true
 
 [[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/privacy.html"
   to = "/privacy"
   status = 301
