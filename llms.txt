@@ -1,0 +1,17 @@
+# Pharma Guide
+
+> Pharma Guide is a Pakistan medicine reference. Check a medicine by brand or generic for uses, dosage, side effects, pack sizes and brand prices, with clear source labels on every price. It lists 491 generics and 1,437 brand packs.
+
+Important: Pharma Guide is general information only and is not medical advice. Always confirm dose and treatment with a qualified doctor or pharmacist, and verify any price before use.
+
+## Main pages
+
+- [Home](https://pharmaguide.top/): Search medicines by brand or generic.
+- [Browse all medicines](https://pharmaguide.top/medicine/): All 491 medicines by category, with uses, dosage, side effects, brands and prices in Pakistan.
+
+## About and policies
+
+- [About](https://pharmaguide.top/about): About Pharma Guide and its sources.
+- [Contact](https://pharmaguide.top/contact): Report a price, composition or pack size that looks wrong. Email hello@pharmaguide.top.
+- [Privacy](https://pharmaguide.top/privacy): Privacy policy.
+- [Terms](https://pharmaguide.top/terms): Terms of use, including the medical disclaimer.
