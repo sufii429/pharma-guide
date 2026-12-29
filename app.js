@@ -652,7 +652,7 @@ function repTopHtml(g) {
       + '<p class="qd-note">For information only. The final dose is the doctor\'s decision.</p></section>';
   }
   if (g.cautions && g.cautions.length) {
-    out += '<section class="cautions rep-only" aria-label="Key cautions"><h3>Key cautions</h3><ul>'
+    out += '<section class="cautions rep-only" aria-label="Key cautions"><h2>Key cautions</h2><ul>'
       + g.cautions.map(function (c) { return '<li>' + esc(publicText(c)) + '</li>'; }).join('') + '</ul></section>';
   }
   out += repActionsHtml(g);
@@ -911,9 +911,9 @@ function renderDosage(text) {
     else main.push([mk.label, body]);
   });
   if (main.length) out += doseTable(main);
-  if (paed.length) out += '<h4 class="dose-sub">Paediatric dosing</h4>' + doseTable(paed);
+  if (paed.length) out += '<h3 class="dose-sub">Paediatric dosing</h3>' + doseTable(paed);
   renal.forEach(function (r) {
-    out += '<h4 class="dose-sub">' + mdInline(r[0]) + '</h4>';
+    out += '<h3 class="dose-sub">' + mdInline(r[0]) + '</h3>';
     var body = r[1];
     if (/Clcr|CrCl/i.test(body)) {
       var intro = body.split(/(?=Clcr|CrCl)/i)[0].trim();
@@ -928,7 +928,7 @@ function renderDosage(text) {
     }
     out += sentenceList(body);
   });
-  prep.forEach(function (body) { out += '<h4 class="dose-sub">Preparation / Administration</h4>' + sentenceList(body); });
+  prep.forEach(function (body) { out += '<h3 class="dose-sub">Preparation / Administration</h3>' + sentenceList(body); });
   return out;
 }
 function renderAdverse(text) {
@@ -944,7 +944,7 @@ function renderAdverse(text) {
   marks.forEach(function (mk, i) {
     var body = t.slice(mk.bodyStart, i + 1 < marks.length ? marks[i + 1].start : t.length).trim().replace(/\.$/, '');
     var items = splitItems(body);
-    out += '<div class="adv-group"><h4>' + mdInline(mk.label) + '</h4><ul>'
+    out += '<div class="adv-group"><h3>' + mdInline(mk.label) + '</h3><ul>'
       + items.map(function (x) { return '<li>' + mdInline(x) + '</li>'; }).join('') + '</ul></div>';
   });
   return out;
